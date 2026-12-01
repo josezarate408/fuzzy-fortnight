@@ -8,6 +8,9 @@ export default defineConfig(
 		'dist',
 		'esbuild.config.mjs',
 		'version-bump.mjs',
+		'scripts/build-bank.mjs',
+		'tests/build-and-run.mjs',
+		'tests/obsidian-smoke.mjs',
 		'versions.json',
 		'main.js',
 		'package.json',
@@ -29,4 +32,20 @@ export default defineConfig(
 		},
 	},
 	...obsidianmd.configs.recommended,
+	{
+		// The test harness runs in Node, not in Obsidian: console output is
+		// its report, and Node built-ins are allowed there.
+		files: ['tests/**/*.ts'],
+		languageOptions: {
+			globals: {
+				...globals.node,
+			},
+		},
+		rules: {
+			'no-console': 'off',
+			'obsidianmd/rule-custom-message': 'off',
+			'obsidianmd/no-nodejs-modules': 'off',
+			'obsidianmd/no-global-this': 'off',
+		},
+	},
 );
