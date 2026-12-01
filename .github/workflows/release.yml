@@ -35,7 +35,7 @@ jobs:
               id: package
               run: |
                   version=$(node -p 'require("./manifest.json").version')
-                  archive="Reword-${version}-Obsidian.zip"
+                  archive="Fuzzy-Fortnight-${version}-Obsidian.zip"
                   staging=$(mktemp -d)
                   mkdir "$staging/reword"
                   cp main.js manifest.json "$staging/reword/"

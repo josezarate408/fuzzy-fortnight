@@ -15,7 +15,7 @@ export default class RewordPlugin extends Plugin {
 			(leaf) => new RewordView(leaf, this),
 		);
 
-		this.addRibbonIcon('replace', 'Reword panel', () => {
+		this.addRibbonIcon('replace', `${this.manifest.name} panel`, () => {
 			void this.activateView();
 		});
 

@@ -85,7 +85,7 @@ export class RewordView extends ItemView {
 	}
 
 	getDisplayText(): string {
-		return 'Reword';
+		return this.plugin?.manifest.name ?? 'Fuzzy Fortnight';
 	}
 
 	getIcon(): string {
@@ -113,7 +113,7 @@ export class RewordView extends ItemView {
 
 	private buildHeader(container: HTMLElement): void {
 		const header = container.createDiv({ cls: 'reword-header' });
-		header.createSpan({ text: 'Academic Writing', cls: 'reword-title' });
+		header.createSpan({ text: this.getDisplayText(), cls: 'reword-title' });
 		const toggle = header.createEl('button', {
 			text:
 				this.plugin.data.placement === 'right'

@@ -8,7 +8,9 @@ assert(vaultArgument && /^\d+$/.test(port) && Number(port) > 1024 && Number(port
 	'Usage: node tests/obsidian-smoke.mjs /path/to/disposable-fixture-vault [local-debug-port]');
 const vault = await realpath(vaultArgument);
 assert.equal(await readFile(join(vault, '.reword-smoke-fixture'), 'utf8'), 'Disposable Reword test vault\n');
-const templatePath = join(vault, '.obsidian', 'plugins', 'reword', 'custom.json');
+const pluginPath = join(vault, '.obsidian', 'plugins', 'reword');
+const manifest = JSON.parse(await readFile(join(pluginPath, 'manifest.json'), 'utf8'));
+const templatePath = join(pluginPath, 'custom.json');
 const originalTemplateFile = await readFile(templatePath, 'utf8');
 const templateText = JSON.parse(originalTemplateFile).templates.Reflection[0].text;
 const targets = await fetch(`http://127.0.0.1:${port}/json/list`).then((response) => response.json());
@@ -56,7 +58,9 @@ try {
 		await app.plugins.disablePlugin('reword');
 		await app.plugins.loadManifests();
 		await app.plugins.enablePlugin('reword');
-		check(app.plugins.plugins.reword?.manifest.version === '1.5.0', 'Production plugin 1.5.0 loaded');
+		const loaded = app.plugins.plugins.reword?.manifest;
+		check(loaded?.version === ${JSON.stringify(manifest.version)}, 'Production plugin version loaded');
+		check(loaded?.name === ${JSON.stringify(manifest.name)}, 'Plugin display name matches the packaged manifest');
 		const file = app.vault.getAbstractFileByPath('Smoke test.md');
 		const leaf = app.workspace.getLeaf(false);
 		await leaf.openFile(file);
@@ -67,6 +71,7 @@ try {
 		editor.setSelection({ line: 0, ch: 0 }, { line: 0, ch: original.length });
 		app.commands.executeCommandById('reword:open-panel');
 		const panel = await wait(() => document.querySelector('.reword-panel'));
+		check(panel.querySelector('.reword-title')?.textContent === ${JSON.stringify(manifest.name)}, 'Panel displays the plugin name');
 		const button = (label, root = panel) => {
 			const result = [...root.querySelectorAll('button')].find((button) => button.textContent === label);
 			check(result, 'Button ' + label + ' exists');

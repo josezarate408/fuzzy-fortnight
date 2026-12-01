@@ -1,10 +1,10 @@
-# Reword
+# Fuzzy Fortnight
 
 An Obsidian panel for rewording academic writing without leaving your note. Everything runs on your device.
 
 ## The panel
 
-The panel is titled **Academic Writing** and opens in the right sidebar.
+The panel is titled **Fuzzy Fortnight** and opens in the right sidebar.
 
 **Paraphrase.** Type or paste text into the panel, or select text in a note and press **Use selection**. Press **Paraphrase** to review Light, Moderate, and Substantial options. The offline rules favor grammar and punctuation corrections, repetition removal, and sentence restructuring. Clear text may appear unchanged, and Substantial uses the Moderate wording when no additional structural edit passes the rules. Enter sensitive terms in **Do not change**, separated by commas or new lines.
 
@@ -16,7 +16,7 @@ Each option has clean text, a tracked-changes preview, and an explanation of its
 
 **Import your writing.** One button imports your own documents (TXT, MD, and DOCX) with the file picker or by dropping files onto the panel. Imported text is stored in the plugin's data on this device. PDF is not yet supported, and the panel says so when a PDF is offered rather than pretending.
 
-**Templates.** The template browser reads `custom.json` in the Reword plugin folder. Search by category, title, or body. Choose **Insert into note** to insert the exact text at the editor cursor or replace the selection. Choose **Use as paraphrase input** to load the template into the panel for a separate review.
+**Templates.** The template browser reads `custom.json` in the Fuzzy Fortnight plugin folder. Search by category, title, or body. Choose **Insert into note** to insert the exact text at the editor cursor or replace the selection. Choose **Use as paraphrase input** to load the template into the panel for a separate review.
 
 The browser accepts a `templates` array of entries with `category`, `title`, and `text`, or a `templates` object keyed by category. An entry can use `name` for its title and `content` for its body. A categorized file can use this format.
 
@@ -33,25 +33,25 @@ The browser accepts a `templates` array of entries with `category`, `title`, and
 }
 ```
 
-Keep your own `custom.json` and `data.json` when updating the plugin. Reword reads `custom.json` and leaves its contents intact. Reopen the panel after changing the file.
+Keep your own `custom.json` and `data.json` when updating the plugin. Fuzzy Fortnight reads `custom.json` and leaves its contents intact. Reopen the panel after changing the file.
 
 ## Placement
 
-The panel opens in the right sidebar by default. Use the toggle at the top of the panel, or **Settings → Reword → Panel placement**, to move it to a bottom split instead. The choice is remembered across restarts.
+The panel opens in the right sidebar by default. Use the toggle at the top of the panel, or **Settings → Fuzzy Fortnight → Panel placement**, to move it to a bottom split instead. The choice is remembered across restarts.
 
 ## Commands
 
-- **Reword: Open panel**
-- **Reword: Paraphrase selection**
-- **Reword: Synonyms for selection**
+- **Fuzzy Fortnight: Open panel**
+- **Fuzzy Fortnight: Paraphrase selection**
+- **Fuzzy Fortnight: Synonyms for selection**
 
 ## Privacy
 
-Reword works fully offline. It makes no network requests, collects no telemetry, and sends nothing anywhere. Imported documents stay in the plugin's data file on your device.
+Fuzzy Fortnight works fully offline. It makes no network requests, collects no telemetry, and sends nothing anywhere. Imported documents stay in the plugin's data file on your device.
 
 ## Installation
 
-From the Obsidian community plugin browser, search for "Reword" and install. For a manual install, download `main.js`, `manifest.json`, and `styles.css` from the latest GitHub release and place them in `<your vault>/.obsidian/plugins/reword/`, then enable Reword under **Settings → Community plugins**.
+Download the Obsidian ZIP from the latest GitHub release and move its `reword` folder into `<your vault>/.obsidian/plugins/`. Reopen Obsidian and enable **Fuzzy Fortnight** under **Settings → Community plugins**. The folder stays named `reword` so an existing installation can keep its `custom.json` and `data.json`.
 
 ## Development tests
 
