@@ -20,6 +20,14 @@ export function runRevisionTests(
 	unchanged('revision preserves the scope of a question', 'Although we had time, we missed it?');
 	eq('light grammar fix is high confidence', options('We has the files.')[0]?.confidence, 'High');
 	unchanged('valid subjunctive or past-tense phrasing is preserved', 'I was uncertain. If I were there, I would wait.');
+	unchanged('a certain singular noun can take subjunctive were', 'If a certain sample were available, we could test it.');
+	unchanged('plural agreement keeps a singular subject with a singular verb', 'A certain document was ready.');
+	eq('a protected singular term remains unchanged even with a plural verb', outputs('Certain sample were available.', 'sample'), Array<string>(3).fill('Certain sample were available.'));
+	eq('a reflective paragraph receives progressively stronger edits', outputs('I doubted whether certain source were useful. I was frustrated by the comments but I had expected a discussion. For example, I entered the title, and the tutor told me to check it.'), [
+		'I doubted whether certain sources were useful. I was frustrated by the comments but I had expected a discussion. For example, I entered the title, and the tutor told me to check it.',
+		'I doubted whether certain sources were useful. I was frustrated by the comments. However, I had expected a discussion. For example, I entered the title, and the tutor told me to check it.',
+		'I doubted whether certain sources were useful. I was frustrated by the comments. However, I had expected a discussion. For example, I entered the title. The tutor told me to check it.',
+	]);
 
 	eq('revision can combine short sentences without changing the transition', outputs('We prepared the draft. However, we needed feedback.'), [
 		'We prepared the draft. However, we needed feedback.',

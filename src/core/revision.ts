@@ -90,6 +90,9 @@ export function reviseText(
 	}
 
 	const agreement = /\b(I|[Ww]e|[Tt]hey|[Yy]ou|[Tt]his|[Tt]hese|[Tt]hose) (has|is|are|was|were)(?= [a-z])/g;
+	const pluralAgreement = /\b([Cc]ertain )(article|case|chapter|document|example|item|participant|reference|result|sample|section|source) (?=are\b|were\b|have\b)/g;
+	const reflectiveContrast = / but (I|we)(?= (?:had|was|were|thought|felt|expected|assumed|wanted|needed)\b)/g;
+	const exampleResponse = /, and the (?=(?:[a-z]+(?: [a-z]+)?|[A-Z]{2,}) (?:asked|gave|informed|reminded|sent|showed|told) (?:me|us)\b)/g;
 	const did = /\b(?:did|didn['’]t|did not) (went|took|wrote|chose|made|gave|bought|brought)\b/g;
 	const introductory = new RegExp(`(For example|For instance|In addition|As a result)( +)(?=${SUBJECT.source})`, 'g');
 	const concessive = new RegExp(
@@ -150,6 +153,12 @@ export function reviseText(
 			}
 			if (replacement) edit(0, match.index + subject.length + 1, verb, replacement, 'Grammar', 'High');
 		}
+		for (const match of visible.matchAll(pluralAgreement)) {
+			const before = visible.slice(0, match.index);
+			if (!isSentenceStart(visible, match.index) && !/\b(?:that|if|whether|when|because) $/.test(before)) continue;
+			const noun = match[2]!;
+			edit(0, match.index + match[1]!.length, noun, `${noun}s`, 'Grammar', 'High');
+		}
 		for (const match of line.matchAll(did)) {
 			const verb = match[1]!;
 			edit(0, match.index + match[0].length - verb.length, verb, AFTER_DID.get(verb)!, 'Grammar', 'High');
@@ -182,6 +191,12 @@ export function reviseText(
 			if (!isSentenceStart(visible, match.index)) continue;
 			edit(1, match.index, match[0], 'To', 'Clarity');
 		}
+		for (const match of visible.matchAll(reflectiveContrast)) {
+			const before = visible.slice(0, match.index).split(/[.!?]/).pop() ?? '';
+			if (!/^\s*(?:I was|We were) (?:surprised|pleased|relieved|disappointed|concerned|impressed|frustrated) (?:by|with|about|at) \S/.test(before)) continue;
+			if (/[,;:]$|\b(?:but|not only|either|neither)\b/.test(line.slice(match.index - before.length, match.index))) continue;
+			edit(1, match.index, match[0], `. However, ${match[1]!}`, 'Sentence restructuring');
+		}
 		for (const match of visible.matchAll(split)) {
 			const marker = match[2]!;
 			// If the next line also ends in an unfinished dependent
@@ -209,6 +224,13 @@ export function reviseText(
 			const [, object, verb, agent] = match;
 			if (!object || /\b(?:and|or|of|by|with|that|which)\b/.test(object)) continue;
 			edit(2, match.index, match[0], `${agents[agent as keyof typeof agents]} ${verb} the ${object}`, 'Sentence restructuring');
+		}
+		for (const match of line.matchAll(exampleResponse)) {
+			const before = visible.slice(0, match.index).split(/[.!?]/).pop() ?? '';
+			if (!/^\s*For (?:example|instance), (?:I|we) (?:[a-z]+ly )?(?:added|answered|entered|listed|recorded|reported|selected|submitted|typed|used|wrote) \S/.test(before)) continue;
+			if (/[,;:].*[,;:]|\b(?:not only|either|neither)\b/.test(line.slice(match.index - before.length, match.index))) continue;
+			if (visible.slice(match.index + match[0].length).match(/[.!?](?=[ \t]|$)/)?.[0] !== '.') continue;
+			edit(2, match.index, match[0], '. The ', 'Sentence restructuring');
 		}
 		for (const match of visible.matchAll(joins)) {
 			if (!/[a-z]/.test(visible.charAt(match.index - 1))) continue;

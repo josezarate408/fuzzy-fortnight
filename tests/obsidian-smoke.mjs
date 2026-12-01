@@ -88,6 +88,10 @@ try {
 		press('Use selection');
 		press('Paraphrase');
 		check(cards().length === 3, 'Exactly three cards for a note selection');
+		const jumps = [...panel.querySelectorAll('[aria-label="Jump to a paraphrase option"] button')];
+		check(jumps.length === 3 && jumps[1].textContent.startsWith('Moderate · '), 'Each option is reachable from the top of the results');
+		jumps[1].click();
+		check(document.activeElement === cards()[1].querySelector('h5'), 'Option navigation focuses the correct preview');
 		const [light, moderate, strong] = cards().map(clean);
 		check(light === 'We have reviewed the report; however, we still need feedback. Although we faced delays, we submitted the draft.', 'Light correction');
 		check(moderate.includes('report. However,'), 'Moderate restructuring');

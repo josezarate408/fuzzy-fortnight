@@ -18,15 +18,27 @@ export function renderRevisionReview(
 	setStatus: (message: string) => void,
 ): void {
 	container.empty();
+	container.createDiv({
+		cls: 'reword-note',
+		text: review.options.some((option) => option.edits.length)
+			? 'Choose a preview below. Apply to note writes it into your note.'
+			: 'The available rules found no safe edits for this text.',
+	});
+	const options = container.createDiv({ cls: 'reword-passage-actions', attr: { role: 'group', 'aria-label': 'Jump to a paraphrase option' } });
 	for (const [index, option] of review.options.entries()) {
 		const card = container.createDiv({ cls: 'reword-result-card' });
-		card.createEl('h5', { text: `Option ${index + 1} — ${option.level}` });
+		const heading = card.createEl('h5', { text: `Option ${index + 1} — ${option.level}`, attr: { tabindex: '-1' } });
+		const jump = options.createEl('button', { cls: 'reword-small-button' });
+		jump.addEventListener('click', () => {
+			heading.focus({ preventScroll: true });
+			heading.scrollIntoView({ block: 'start' });
+		});
 		const indicator = card.createDiv({ cls: 'reword-note', attr: { 'aria-live': 'polite' } });
+		const actions = card.createDiv({ cls: 'reword-passage-actions' });
 		const clean = card.createDiv({ cls: 'reword-passage-preview' });
 		const diff = card.createEl('details');
 		diff.createEl('summary', { text: 'Tracked changes' });
 		const changes = diff.createDiv({ cls: 'reword-passage-preview' });
-		const actions = card.createDiv({ cls: 'reword-passage-actions' });
 		const button = (text: string) => actions.createEl('button', { text, cls: 'reword-small-button' });
 
 		const copy = button('Copy');
@@ -39,6 +51,8 @@ export function renderRevisionReview(
 			const decision = review.decisions[option.level];
 			const isOriginal = decision === 'rejected';
 			const applied = review.applied === option.level;
+			const count = isOriginal ? 0 : option.edits.length;
+			jump.setText(`${option.level} · ${count ? `${count} ${count === 1 ? 'edit' : 'edits'}` : 'unchanged'}`);
 			const reasons = [...new Set(option.edits.map((edit) => edit.kind))].join(', ');
 			indicator.setText([
 				option.edits.length ? `${option.confidence} confidence · ${reasons}` : 'Original wording',
