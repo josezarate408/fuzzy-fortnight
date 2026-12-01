@@ -89,6 +89,7 @@ try {
 
 		const writingActions = [...panel.querySelectorAll('.reword-writing-actions button')].map((element) => element.textContent);
 		check(writingActions.join('|') === 'Academic proofread|Paraphrase', 'Two main writing actions are displayed');
+		check(panel.querySelectorAll('textarea').length === 1, 'The panel only asks for the text to revise');
 		const phrasebank = panel.querySelector('details.reword-section');
 		check(phrasebank?.querySelector('summary').textContent === 'Phrasebank', 'Phrasebank is above the writing area');
 		check(phrasebank.compareDocumentPosition(panel.querySelector('.reword-working-box')) & Node.DOCUMENT_POSITION_FOLLOWING, 'Phrasebank precedes input');
@@ -101,10 +102,8 @@ try {
 		press('Use selection');
 		press('Paraphrase');
 		check(cards().length === 3, 'Exactly three cards for a note selection');
-		const jumps = [...panel.querySelectorAll('[aria-label="Jump to a paraphrase option"] button')];
-		check(jumps.length === 3 && jumps[1].textContent.startsWith('Moderate · '), 'Each option is reachable from the top of the results');
-		jumps[1].click();
-		check(document.activeElement === cards()[1].querySelector('h5'), 'Option navigation focuses the correct preview');
+		check(cards().map((card) => card.querySelector('h5').textContent).join('|') === 'Option 1|Option 2|Option 3', 'All previews are displayed and labeled by number');
+		check(cards().every((card) => clean(card) && button('Apply to note', card)), 'Every numbered option displays its text and an Apply action');
 		const [light, moderate, strong] = cards().map(clean);
 		check(light === 'We have reviewed the report; however, we still need feedback. Although we faced delays, we submitted the draft.', 'Light correction');
 		check(moderate.includes('report. However,'), 'Moderate restructuring');
@@ -115,8 +114,7 @@ try {
 		check(clean(cards()[0]) === original, 'Reject restores original in preview');
 		press('Accept', cards()[0]);
 		check(clean(cards()[0]) === light, 'Accept restores the candidate in preview');
-		panel.querySelector('.reword-alternate-row select').value = 'Substantial';
-		press('Another version');
+		press('Another version', cards()[2]);
 		check(clean(cards()[0]) === light && clean(cards()[2]) !== strong, 'Another version varies only selected level');
 		press('Apply to note', cards()[1]);
 		check(editor.getValue() === moderate + '\\n', 'Apply replaces selected text in the real note');
@@ -146,14 +144,13 @@ try {
 		check(editor.getValue() === templateText, 'Browsing and previewing do not modify the template in the note');
 
 		const input = panel.querySelector('textarea[aria-label="Text to paraphrase"]');
-		type(input, 'We has recieved the update.');
-		type(panel.querySelector('label textarea'), 'we has');
+		type(input, 'We has recieved the update. It may help (Lee, 2024).');
 		press('Paraphrase');
-		check(clean(cards()[0]) === 'We has received the update.', 'Protected phrase is kept in pasted input');
+		check(clean(cards()[0]) === 'We have received the update. It may help (Lee, 2024).', 'Citations and uncertainty are automatically protected');
 		editor.setValue('');
 		editor.setCursor({ line: 0, ch: 0 });
 		press('Apply to note', cards()[0]);
-		check(editor.getValue() === 'We has received the update.', 'Pasted draft can be inserted at the note cursor');
+		check(editor.getValue() === 'We have received the update. It may help (Lee, 2024).', 'Pasted draft can be inserted at the note cursor');
 
 		editor.setValue('help');
 		editor.setSelection({ line: 0, ch: 0 }, { line: 0, ch: 4 });

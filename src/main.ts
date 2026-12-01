@@ -61,7 +61,6 @@ export default class RewordPlugin extends Plugin {
 		this.data = {
 			...stored,
 			importedPhrasebank: Array.isArray(stored?.importedPhrasebank) ? stored.importedPhrasebank : undefined,
-			protectedPhrases: typeof stored?.protectedPhrases === 'string' ? stored.protectedPhrases : '',
 			placement: stored?.placement ?? DEFAULT_DATA.placement,
 			libraries: stored?.libraries ?? [],
 			activeLibraryId: stored?.activeLibraryId ?? null,

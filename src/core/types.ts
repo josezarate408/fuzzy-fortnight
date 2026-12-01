@@ -51,7 +51,6 @@ export interface Library {
 export type PanelPlacement = 'right' | 'bottom';
 
 export interface RewordData {
-	protectedPhrases?: string;
 	importedPhrasebank?: PhrasebankEntry[];
 	placement: PanelPlacement;
 	libraries: Library[];

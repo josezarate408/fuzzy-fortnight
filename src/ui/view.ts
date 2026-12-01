@@ -23,7 +23,7 @@ import { chunkText } from '../core/chunk';
 import { extractText, fileExtension, isSupportedFile } from '../core/extract';
 import { addDocument, ensureLibrary, uniqueId } from '../store';
 import type { ImportedDocument } from '../core/types';
-import { REVISION_LEVELS, reviseText } from '../core/revision';
+import { reviseText } from '../core/revision';
 import type { RevisionLevel, RevisionOption } from '../core/revision';
 import { renderRevisionReview } from './revision-review';
 import type { RevisionReview } from './revision-review';
@@ -66,9 +66,6 @@ export class RewordView extends ItemView {
 	private revision: PanelRevision | null = null;
 	private draftText: string | null = null;
 	private revisionInputEl!: HTMLTextAreaElement;
-	private protectedInputEl!: HTMLTextAreaElement;
-	private strengthEl!: HTMLSelectElement;
-	private alternateRowEl!: HTMLDivElement;
 	private phrasebankEl!: HTMLDetailsElement;
 	private referenceToolsEl!: HTMLDetailsElement;
 	private tap: TapState | null = null;
@@ -141,21 +138,6 @@ export class RewordView extends ItemView {
 		});
 		useSelection.addEventListener('click', () => this.useSelection());
 
-		const protectedLabel = section.createEl('label', { text: 'Do not change' });
-		this.protectedInputEl = protectedLabel.createEl('textarea', {
-			cls: 'reword-revision-input',
-			attr: { rows: '2', placeholder: 'Separate words and phrases with commas or new lines' },
-		});
-		this.protectedInputEl.value = this.plugin.data.protectedPhrases ?? '';
-		this.protectedInputEl.addEventListener('input', () => {
-			this.revision = null;
-			if (!this.tap) this.paraphraseResultsEl.empty();
-		});
-		this.protectedInputEl.addEventListener('change', () => {
-			this.plugin.data.protectedPhrases = this.protectedInputEl.value;
-			void this.plugin.savePluginData().catch(() => this.setStatus('Could not save protected phrases.'));
-		});
-
 		const actionRow = section.createDiv({ cls: 'reword-button-row reword-writing-actions' });
 		const proofread = actionRow.createEl('button', {
 			text: 'Academic proofread',
@@ -169,21 +151,6 @@ export class RewordView extends ItemView {
 		paraphrase.addEventListener('click', () =>
 			this.runLeadAction('paraphrase'),
 		);
-		const alternateRow = section.createDiv({ cls: 'reword-row reword-alternate-row' });
-		this.alternateRowEl = alternateRow;
-		this.alternateRowEl.hidden = true;
-		const strengthLabel = alternateRow.createEl('label', { text: 'Strength' });
-		this.strengthEl = strengthLabel.createEl('select', { cls: 'dropdown' });
-		for (const level of REVISION_LEVELS) {
-			this.strengthEl.createEl('option', { text: level, value: level });
-		}
-		this.strengthEl.value = 'Moderate';
-		const another = alternateRow.createEl('button', {
-			text: 'Another version',
-			cls: 'reword-dark-button',
-		});
-		another.addEventListener('click', () => this.anotherVersion());
-
 		this.paraphraseResultsEl = section.createDiv({
 			cls: 'reword-results',
 		});
@@ -375,7 +342,6 @@ export class RewordView extends ItemView {
 		this.revision = null;
 		this.tap = null;
 		this.openDropdown = null;
-		this.alternateRowEl.hidden = true;
 		this.paraphraseResultsEl.empty();
 		this.renderWorkingBox();
 	}
@@ -401,38 +367,39 @@ export class RewordView extends ItemView {
 		}
 		this.tap = null;
 		this.openDropdown = null;
-		const options = reviseText(text, BANK, this.protectedInputEl.value);
+		const options = reviseText(text, BANK);
 		this.revision = { original: text, options: proofread ? options.slice(0, 1) : options, target, versions: {}, decisions: {}, proofread };
-		this.alternateRowEl.hidden = proofread;
 		this.renderWorkingBox();
 		this.renderReview();
+		this.paraphraseResultsEl.firstElementChild?.scrollIntoView({ block: 'start' });
 		this.setStatus('');
 	}
 
-	private anotherVersion(): void {
+	private anotherVersion(level: RevisionLevel): void {
 		const review = this.revision;
 		if (!review || review.proofread) {
 			this.setStatus('Paraphrase some text first.');
 			return;
 		}
-		const level = this.strengthEl.value as RevisionLevel;
 		if (review.applied === level) {
-			this.setStatus('Restore the applied wording before requesting another version for this level.');
+			this.setStatus('Restore the original wording before requesting another version of this option.');
 			return;
 		}
 		const version = (review.versions[level] ?? 0) + 1;
-		const alternate = reviseText(review.original, BANK, this.protectedInputEl.value, {
+		const alternate = reviseText(review.original, BANK, undefined, {
 			...review.versions, [level]: version,
 		}).find((option) => option.level === level);
 		if (!alternate || alternate.text === review.options.find((option) => option.level === level)?.text) {
-			this.setStatus('No other safe version was found at this strength.');
+			this.setStatus('No other safe version was found for this option.');
 			return;
 		}
 		review.versions[level] = version;
 		delete review.decisions[level];
 		review.options = review.options.map((option) => option.level === level ? alternate : option);
 		this.renderReview();
-		this.setStatus(`Another ${level.toLowerCase()} version is ready.`);
+		const index = review.options.findIndex((option) => option.level === level);
+		this.paraphraseResultsEl.querySelectorAll<HTMLElement>('.reword-result-card h5')[index]?.focus();
+		this.setStatus(`Another version of Option ${index + 1} is ready.`);
 	}
 
 	private renderReview(): void {
@@ -442,6 +409,7 @@ export class RewordView extends ItemView {
 			this.paraphraseResultsEl, review,
 			(option) => this.applyRevision(review, option),
 			() => this.restoreRevision(review),
+			(level) => this.anotherVersion(level),
 			(message) => this.setStatus(message),
 		);
 	}

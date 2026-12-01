@@ -243,13 +243,19 @@
 	margin: 0;
 }
 
-.reword-passage-actions,
-.reword-alternate-row {
+.reword-passage-actions {
 	flex-wrap: wrap;
 }
 
-.reword-alternate-row label select {
-	margin-inline-start: 6px;
+.reword-revision-options {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+	gap: 8px;
+	align-items: start;
+}
+
+.reword-revision-options .reword-result-card {
+	min-width: 0;
 }
 
 .reword-result-card h5 {
@@ -277,7 +283,6 @@
 	white-space: normal;
 }
 
-.reword-alternate-row[hidden],
 .reword-phrasebank-filters[hidden] {
 	display: none;
 }

@@ -32,6 +32,7 @@ export function renderRevisionReview(
 	review: RevisionReview,
 	apply: (option: RevisionOption) => void,
 	restore: () => boolean,
+	another: (level: RevisionLevel) => void,
 	setStatus: (message: string) => void,
 ): void {
 	container.empty();
@@ -48,41 +49,39 @@ export function renderRevisionReview(
 			legend.createEl('mark', { text: HIGHLIGHT_LABELS[kind], cls: `reword-highlight reword-highlight-${kind}` });
 		}
 	}
-	const options = review.proofread ? null : container.createDiv({ cls: 'reword-passage-actions', attr: { role: 'group', 'aria-label': 'Jump to a paraphrase option' } });
+	const options = container.createDiv({ cls: 'reword-revision-options' });
 	for (const [index, option] of review.options.entries()) {
-		const card = container.createDiv({ cls: 'reword-result-card' });
-		const heading = card.createEl('h5', { text: review.proofread ? 'Proofread preview' : `Option ${index + 1} — ${option.level}`, attr: { tabindex: '-1' } });
-		const jump = options?.createEl('button', { cls: 'reword-small-button' });
-		jump?.addEventListener('click', () => {
-			heading.focus({ preventScroll: true });
-			heading.scrollIntoView({ block: 'start' });
-		});
+		const card = options.createDiv({ cls: 'reword-result-card' });
+		card.createEl('h5', { text: review.proofread ? 'Proofread preview' : `Option ${index + 1}`, attr: { tabindex: '-1' } });
 		const indicator = card.createDiv({ cls: 'reword-note', attr: { 'aria-live': 'polite' } });
 		const actions = card.createDiv({ cls: 'reword-passage-actions' });
 		const clean = card.createDiv({ cls: 'reword-passage-preview' });
 		const diff = card.createEl('details');
 		diff.createEl('summary', { text: 'Tracked changes' });
 		const changes = diff.createDiv({ cls: 'reword-passage-preview' });
-		const button = (text: string) => actions.createEl('button', { text, cls: 'reword-small-button' });
-
-		const copy = button('Copy');
-		const write = button('Apply to note');
+		const copy = actions.createEl('button', { text: 'Copy', cls: 'reword-small-button' });
+		const write = actions.createEl('button', { text: 'Apply to note', cls: 'reword-small-button mod-cta' });
+		const controls = card.createEl('details');
+		controls.createEl('summary', { text: 'Review controls' });
+		const secondary = controls.createDiv({ cls: 'reword-passage-actions' });
+		const button = (text: string) => secondary.createEl('button', { text, cls: 'reword-small-button' });
 		const accept = button('Accept');
 		const reject = button('Reject');
 		const restoreOriginal = button('Restore original');
+		if (!review.proofread) {
+			button('Another version').addEventListener('click', () => another(option.level));
+		}
 
 		const update = () => {
 			const decision = review.decisions[option.level];
 			const isOriginal = decision === 'rejected';
 			const applied = review.applied === option.level;
-			const count = isOriginal ? 0 : option.edits.length;
-			jump?.setText(`${option.level} · ${count ? `${count} ${count === 1 ? 'edit' : 'edits'}` : 'unchanged'}`);
 			const reasons = [...new Set(option.edits.map((edit) => edit.kind))].join(', ');
 			indicator.setText([
 				option.edits.length ? `${option.confidence} confidence · ${reasons}` : 'Original wording',
 				option.fallback ? (option.edits.length
-					? 'Using the moderate revision because no further safe restructuring was found.'
-					: 'No substantial revision recommended under the available rules.') : '',
+					? 'This matches Option 2. The rules found no safe additional edits.'
+					: 'The rules found no safe additional edits.') : '',
 				applied ? 'Applied to note.' : (decision === 'accepted' ? 'Accepted.' : (isOriginal ? 'Original restored in preview.' : '')),
 			].filter(Boolean).join(' '));
 			clean.empty();
