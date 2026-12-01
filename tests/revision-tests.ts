@@ -1,4 +1,4 @@
-import { BANK } from '../src/data';
+import { BANK, SYNONYM_BANK } from '../src/data';
 import { renderRevision, reviseText, REVISION_LEVELS } from '../src/core/revision';
 import { filterTemplates, readTemplates } from '../src/core/templates';
 
@@ -85,6 +85,24 @@ export function runRevisionTests(
 	})), templates);
 	eq('a template can be passed as input without mutating stored wording', options(templates[0]?.text ?? '')[0]?.text, '## Reflection\n\nI have a draft.  \n');
 	eq('template source still matches original after paraphrasing', readTemplates(source)[0]?.text, content);
+
+	eq('handbook agreement corrections keep the rest of the sentence unchanged', options('The data was collected from four school. Research have shown that anxiety affect achievement.')[0]?.text,
+		'The data were collected from four schools. Research has shown that anxiety affects achievement.');
+	eq('handbook rules correct article sound, relative pronouns, and prepositions', options('We interviewed students which attended a hour. The team depends of funding from an university.')[0]?.text,
+		'We interviewed students who attended an hour. The team depends on funding from a university.');
+	eq('proofreading fixes a clear conjunctive-adverb comma splice', options('The survey was useful, however it was lengthy.')[0]?.text,
+		'The survey was useful; however, it was lengthy.');
+	unchanged('handbook edits preserve valid subjunctives and valid uses of research as a verb',
+		'We require that the intervention remain available. If each of the participants were assigned fairly, we could proceed. Teams that research have shown progress.');
+	unchanged('handbook rules leave quoted grammar examples untouched', 'The example states “The data was collected from four school.”');
+	eq('contextual synonym choices are used only for paraphrasing and keep inflection',
+		reviseText('We used a questionnaire to collect responses.', SYNONYM_BANK).map((option) => option.text),
+		['We used a questionnaire to collect responses.', 'We employed a questionnaire to collect responses.', 'We employed a questionnaire to collect responses.']);
+	eq('contextual synonym choices skip an ambiguous sense of use',
+		reviseText('The device uses power.', SYNONYM_BANK)[2]?.text, 'The device uses power.');
+	eq('contextual word choices preserve qualifications and quoted terminology',
+		reviseText('We may use a questionnaire. The term “use a questionnaire” was quoted.', SYNONYM_BANK)[1]?.text,
+		'We may employ a questionnaire. The term “use a questionnaire” was quoted.');
 
 	const originalFetch = global.fetch;
 	try {

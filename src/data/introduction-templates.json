@@ -1,0 +1,306 @@
+[
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "ORIENT",
+		"text": "[Topic] is an important issue because...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "ORIENT",
+		"text": "One important aspect of [topic] is...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "ORIENT",
+		"text": "One issue surrounding [topic] is...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "ORIENT",
+		"text": "Discussions about [topic] often focus on...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "ORIENT",
+		"text": "People often view [topic] as...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "ORIENT",
+		"text": "A common belief about [topic] is that...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "ORIENT",
+		"text": "One way to understand [topic] is...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "ORIENT",
+		"text": "[Topic] affects [people/group/community] by...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "ORIENT",
+		"text": "When considering [topic], it is important to recognize...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "ORIENT",
+		"text": "The issue of [topic] becomes especially important when...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "PROBLEM / QUESTION",
+		"text": "However, this raises an important question...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "PROBLEM / QUESTION",
+		"text": "One problem with this perspective is...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "PROBLEM / QUESTION",
+		"text": "What remains unclear is...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "PROBLEM / QUESTION",
+		"text": "What is often overlooked is...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "PROBLEM / QUESTION",
+		"text": "This perspective does not fully explain...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "PROBLEM / QUESTION",
+		"text": "Although this may be true, it does not account for...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "PROBLEM / QUESTION",
+		"text": "The issue becomes more complicated when we consider...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "PROBLEM / QUESTION",
+		"text": "A closer examination reveals that...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "PROBLEM / QUESTION",
+		"text": "This raises the question of whether...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "PROBLEM / QUESTION",
+		"text": "The challenge, however, is...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "WHAT'S AT STAKE",
+		"text": "This matters because...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "WHAT'S AT STAKE",
+		"text": "This distinction is important because...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "WHAT'S AT STAKE",
+		"text": "Without considering [X], we may overlook...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "WHAT'S AT STAKE",
+		"text": "Understanding this issue can help us...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "WHAT'S AT STAKE",
+		"text": "Examining this question can help explain...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "WHAT'S AT STAKE",
+		"text": "How we understand this issue can affect...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "WHAT'S AT STAKE",
+		"text": "Looking more closely at this issue may change how we think about...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "WHAT'S AT STAKE",
+		"text": "Ignoring this issue may lead to...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "WHAT'S AT STAKE",
+		"text": "The importance of this issue extends beyond [X] because...",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "WHAT'S AT STAKE",
+		"text": "What is at stake is not simply [X], but [Y].",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "THESIS — ALWAYS LAST",
+		"text": "This essay argues that [claim].",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "THESIS — ALWAYS LAST",
+		"text": "I argue that [claim].",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "THESIS — ALWAYS LAST",
+		"text": "This essay demonstrates that [claim].",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "THESIS — ALWAYS LAST",
+		"text": "Ultimately, [claim].",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "THESIS — ALWAYS LAST",
+		"text": "Although [opposing or different perspective], [your claim].",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "THESIS — ALWAYS LAST",
+		"text": "Rather than viewing [topic] as [common view], this essay argues that [your view].",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "THESIS — ALWAYS LAST",
+		"text": "A closer examination of [topic] demonstrates that [claim].",
+		"pattern": false,
+		"template": true
+	},
+	{
+		"group": "Writing templates",
+		"category": "Introduction templates",
+		"topic": "THESIS — ALWAYS LAST",
+		"text": "Understanding [topic] requires recognizing that [claim].",
+		"pattern": false,
+		"template": true
+	}
+]

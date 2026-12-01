@@ -37,13 +37,6 @@ export default class RewordPlugin extends Plugin {
 		});
 
 		this.addCommand({
-			id: 'synonyms-selection',
-			name: 'Synonyms for selection',
-			editorCallback: (editor) => {
-				void this.runFromCommand('synonyms', editor);
-			},
-		});
-		this.addCommand({
 			id: 'proofread-selection',
 			name: 'Academic proofread selection',
 			editorCallback: (editor) => {

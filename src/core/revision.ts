@@ -1,4 +1,6 @@
 import { protectedSpans } from './revision-protection';
+import { correctAcademicGrammar } from './academic-grammar';
+import { contextualWording } from './revision-wording';
 import type { TextSpan } from './revision-protection';
 import type { BankEntry } from './types';
 
@@ -109,6 +111,7 @@ export function reviseText(
 	const purpose = /In order to(?= [a-z]+)/g;
 	const transitionPool = bank.find((entry) => entry.headword === 'for example'
 		&& entry.group === 'Linking phrases')?.alternatives ?? [];
+	const suggestWording = contextualWording(bank);
 
 	// Scan editable lines, then use sentence boundaries inside each line.
 	// Keeping line endings out of edits preserves paragraphs and Markdown.
@@ -187,9 +190,18 @@ export function reviseText(
 			const marker = match[1]!;
 			edit(0, match.index + marker.length, match[2]!, ', ', 'Punctuation', 'High');
 		}
+		correctAcademicGrammar(line, visible, (start, original, replacement, kind = 'Grammar') => {
+			edit(0, start, original, replacement, kind, 'High');
+		});
 		for (const match of visible.matchAll(purpose)) {
 			if (!isSentenceStart(visible, match.index)) continue;
 			edit(1, match.index, match[0], 'To', 'Clarity');
+		}
+		for (const match of visible.matchAll(/\b(revert(?:s|ed|ing)?|combin(?:e|es|ed|ing))( back(?= to\b)| together\b)/g)) {
+			const [, verb, redundant] = match;
+			if (verb!.startsWith('revert') === (redundant === ' back')) {
+				edit(1, match.index + verb!.length, redundant!, '', 'Repetition removal');
+			}
 		}
 		for (const match of visible.matchAll(reflectiveContrast)) {
 			const before = visible.slice(0, match.index).split(/[.!?]/).pop() ?? '';
@@ -256,6 +268,12 @@ export function reviseText(
 					edit(rank, match.index, match[0], 'For instance', 'Transition improvement');
 				}
 			}
+		}
+		const wording = suggestWording(visible);
+		if (wording.length) {
+			const index = (versions.Moderate ?? 0) % wording.length;
+			const change = wording[index]!;
+			edit(1, change.start, change.original, change.replacement, 'Clarity');
 		}
 	}
 

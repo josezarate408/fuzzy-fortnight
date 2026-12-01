@@ -24,7 +24,7 @@ import {
 	isSupportedFile,
 } from '../src/core/extract';
 import { PARAPHRASES } from '../src/data';
-import { BANK, SYNONYM_BANK } from '../src/data';
+import { BANK, INTRODUCTION_TEMPLATES, PHRASEBANK_PATTERNS, SYNONYM_BANK } from '../src/data';
 import { mergePhrasebank, searchPhrasebank } from '../src/core/phrasebank';
 import type { ParaphraseEntry } from '../src/core/types';
 import {
@@ -951,6 +951,10 @@ const secondPhrase = { group: 'Article sections', category: 'Results', topic: ''
 eq('reimporting a phrasebank retains earlier entries and avoids duplicates', mergePhrasebank([firstPhrase], [firstPhrase, secondPhrase]), [firstPhrase, secondPhrase]);
 eq('phrasebank search matches body, group and topic with a category filter', searchPhrasebank([firstPhrase, secondPhrase], 'Methods', 'ARTICLE procedure started'), [firstPhrase]);
 eq('phrasebank respects the selected category', searchPhrasebank([firstPhrase, secondPhrase], 'Results', 'Procedure'), []);
+
+eq('all original introduction starters are available in one category', INTRODUCTION_TEMPLATES.length, 38);
+eq('introduction starters retain all four source topics', new Set(INTRODUCTION_TEMPLATES.map((entry) => entry.topic)).size, 4);
+eq('all bundled academic phrase categories are searchable', new Set(PHRASEBANK_PATTERNS.map((entry) => entry.category)).size, new Set(PARAPHRASES.map((entry) => entry.category)).size);
 
 runRevisionTests(check, eq);
 

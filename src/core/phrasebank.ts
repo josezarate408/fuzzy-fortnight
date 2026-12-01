@@ -8,6 +8,7 @@ export interface PhrasebankEntry {
 	topic: string;
 	text: string;
 	pattern: boolean;
+	template?: boolean;
 }
 
 function wordChildren(parent: Element, name: string): Element[] {

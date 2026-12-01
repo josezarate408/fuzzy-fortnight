@@ -12,17 +12,11 @@ The panel is titled **Fuzzy Fortnight** and opens in the right sidebar.
 
 The previews highlight grammar and punctuation in blue, wording in yellow, and sentence structure in purple. Open **Tracked changes** for red deletions and green insertions. Each option also shows confidence. **Accept** and **Reject** update the preview. **Apply to note** writes the option into the captured selection, or inserts pasted text at the current note cursor when no text is selected. **Restore original** restores the preview or the applied wording. If the note has changed at the captured range, the panel asks you to select the text again before writing. Open an option’s **Review controls** to accept, reject, restore, or request **Another version** of that option.
 
-**Phrasebank.** Open Phrasebank above the writing area and click **Import phrasebank (.docx)**. The plugin reads your Word document’s headings and text on your device. Filter by category or search by keyword, then click **Insert phrase**. The import is saved in this vault and can be searched again after you reopen Obsidian.
+**Phrasebank.** Open Phrasebank above the writing area. **Introduction templates** contains the essay starters grouped by purpose. The category menu also includes the bundled academic phrases, any saved templates, and locally imported sections. Select **Insert template** to use a template verbatim, or **Use as paraphrase input** to review it separately.
 
-The following controls are under **Phrasebank → More reference tools**.
+Select **Import phrasebank (.docx)** to add your full Word phrasebank. The plugin preserves the sections and topics and keeps the imported text in your vault. If you imported it in an earlier version, it is already available in the category menu.
 
-**Tap words.** Press **Tap words** and the box shows your text with each swappable word tappable. Tap a word, choose from its dropdown, and build the rewording word by word; **Apply** writes the passage when you are done.
-
-**Synonyms.** Select a word or a phrase from the synonym bank and press **Synonyms for selection**. The word bank (1,519 headwords, 7,881 alternatives, covering academic writing first and general writing alongside it) lists alternatives by category, including 166 entries from the categorized reference. Some are related words, so choose the best fit for your sentence. If the selected word is itself a listed alternative, the panel shows the headwords it belongs to. Picking an alternative swaps it into the text, leaving any punctuation around the word untouched.
-
-**Import your writing.** One button imports your own documents (TXT, MD, and DOCX) with the file picker or by dropping files onto the panel. Imported text is stored in the plugin's data on this device. PDF is not yet supported, and the panel says so when a PDF is offered rather than pretending.
-
-**Templates.** The template browser reads `custom.json` in the Fuzzy Fortnight plugin folder. Search by category, title, or body. Choose **Insert into note** to insert the exact text at the editor cursor or replace the selection. Choose **Use as paraphrase input** to load the template into the panel for a separate review.
+The synonym bank supplies wording options inside Paraphrase where the sentence matches a supported context. Academic proofread applies targeted grammar corrections, including articles, agreement, and punctuation. Saved templates are read from `custom.json`.
 
 The browser accepts a `templates` array of entries with `category`, `title`, and `text`, or a `templates` object keyed by category. An entry can use `name` for its title and `content` for its body. A categorized file can use this format.
 
@@ -50,7 +44,6 @@ The panel opens in the right sidebar by default. Use the toggle at the top of th
 - **Fuzzy Fortnight: Open panel**
 - **Fuzzy Fortnight: Paraphrase selection**
 - **Fuzzy Fortnight: Academic proofread selection**
-- **Fuzzy Fortnight: Synonyms for selection**
 
 ## Privacy
 
