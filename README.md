@@ -16,7 +16,7 @@ The previews highlight grammar and punctuation in blue, wording in yellow, and s
 
 Select **Import phrasebank (.docx)** to add your full Word phrasebank. The plugin preserves the sections and topics and keeps the imported text in your vault. If you imported it in an earlier version, it is already available in the category menu.
 
-The synonym bank supplies wording options inside Paraphrase where the sentence matches a supported context. Academic proofread applies targeted grammar corrections, including articles, agreement, and punctuation. Saved templates are read from `custom.json`.
+Paraphrase considers the synonym bank when a supported word is repeated in different contexts within a paragraph. It checks local grammar and usage, preserves established terminology, and keeps clear wording when it finds no safe improvement. Academic proofread applies targeted corrections, including articles, agreement, parallel lists, and punctuation. When more than one noun could be a pronoun’s antecedent, the panel can flag the reference for review. Saved templates are read from `custom.json`.
 
 The browser accepts a `templates` array of entries with `category`, `title`, and `text`, or a `templates` object keyed by category. An entry can use `name` for its title and `content` for its body. A categorized file can use this format.
 

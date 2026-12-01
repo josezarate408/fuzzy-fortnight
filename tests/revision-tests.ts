@@ -1,6 +1,10 @@
 import { BANK, SYNONYM_BANK } from '../src/data';
 import { renderRevision, reviseText, REVISION_LEVELS } from '../src/core/revision';
 import { filterTemplates, readTemplates } from '../src/core/templates';
+import { analyzeRevision } from '../src/core/revision-analysis';
+import { revisionScore, selectRevisionEdits, preservesProtectedSpans } from '../src/core/revision-safety';
+import { protectedSpans } from '../src/core/revision-protection';
+import type { RevisionEdit } from '../src/core/revision';
 
 export function runRevisionTests(
 	check: (name: string, condition: boolean, detail?: string) => void,
@@ -95,14 +99,57 @@ export function runRevisionTests(
 	unchanged('handbook edits preserve valid subjunctives and valid uses of research as a verb',
 		'We require that the intervention remain available. If each of the participants were assigned fairly, we could proceed. Teams that research have shown progress.');
 	unchanged('handbook rules leave quoted grammar examples untouched', 'The example states “The data was collected from four school.”');
-	eq('contextual synonym choices are used only for paraphrasing and keep inflection',
-		reviseText('We used a questionnaire to collect responses.', SYNONYM_BANK).map((option) => option.text),
-		['We used a questionnaire to collect responses.', 'We employed a questionnaire to collect responses.', 'We employed a questionnaire to collect responses.']);
-	eq('contextual synonym choices skip an ambiguous sense of use',
-		reviseText('The device uses power.', SYNONYM_BANK)[2]?.text, 'The device uses power.');
-	eq('contextual word choices preserve qualifications and quoted terminology',
-		reviseText('We may use a questionnaire. The term “use a questionnaire” was quoted.', SYNONYM_BANK)[1]?.text,
-		'We may employ a questionnaire. The term “use a questionnaire” was quoted.');
+
+	const repeated = 'We used a questionnaire to collect responses. We used a standard procedure to grade them.';
+	const reduced = 'We used a questionnaire to collect responses. We employed a standard procedure to grade them.';
+	eq('word changes require a local repetition and retain inflection',
+		reviseText(repeated, SYNONYM_BANK).map((option) => option.text), [repeated, reduced, reduced]);
+	for (const source of [
+		'We used a questionnaire to collect responses.',
+		'The device uses power.',
+		'We used a questionnaire in spring. We used the questionnaire again in fall.',
+		'We used a questionnaire.\n\nWe used a standard procedure.',
+		'We used a questionnaire. We may use a standard procedure.',
+		'We may use a questionnaire. The term “use a questionnaire” was quoted.',
+	]) {
+		eq(`wording remains when variation has no safe editorial reason in ${source}`,
+			reviseText(source, SYNONYM_BANK).map((option) => option.text), [source, source, source]);
+	}
+	eq('parallel infinitives are restored in a clearly governed list',
+		options('The aim was to collect data, analyzing responses, and reporting outcomes.')[0]?.text,
+		'The aim was to collect data, analyze responses, and report outcomes.');
+	eq('a duplicate function word is corrected', options('We heard from from the participants.')[0]?.text, 'We heard from the participants.');
+	const clearReference = 'The questionnaire was prepared. This was then distributed.';
+	eq('the sole concrete antecedent can clarify a demonstrative', options(clearReference)[1]?.text,
+		'The questionnaire was prepared. The questionnaire was then distributed.');
+	const unclear = 'The questionnaire and the interview were available. It was brief.';
+	unchanged('a pronoun with competing antecedents keeps its wording', unclear);
+	check('competing antecedents are flagged for review', options(unclear).every((option) => option.ambiguousReference));
+
+	const qualifications = 'The findings may suggest a change. I was uncertain. The study discusses an odds ratio. The results appear to show a difference. They may be associated with age.';
+	unchanged('epistemic qualifications are preserved exactly', qualifications);
+	const protectedExample = 'Dr. Rivera recorded 12.5% and a hazard ratio in the file named Final survey 2024.csv.\r\n\r\nWe has a clear draft.';
+	const expected = 'Dr. Rivera recorded 12.5% and a hazard ratio in the file named Final survey 2024.csv.\r\n\r\nWe have a clear draft.';
+	eq('quantities, file names, terminology and line endings survive nearby edits', options(protectedExample).map((option) => option.text), [expected, expected, expected]);
+	const parsed = 'Dr. Rivera agreed. We left.\r\n\r\nThey stayed.';
+	const analyzed = analyzeRevision(parsed, protectedSpans(parsed, ''));
+	eq('paragraph and sentence boundaries ignore honorific punctuation', analyzed.map((line) => [line.paragraph, line.sentences.length]), [[0, 2], [1, 1]]);
+	eq('a single CRLF preserves the paragraph boundary', analyzeRevision('We wrote.\r\nThey read.', []).map((line) => line.paragraph), [0, 0]);
+	unchanged('voice changes leave a question’s emphasis intact', 'The draft was reviewed by us?');
+	check('tokenization identifies a pronoun and preserves its source offset', analyzed[0]?.tokens.some((token) =>
+		token.text === 'We' && token.partOfSpeech === 'pronoun' && parsed.slice(token.start, token.end) === 'We') ?? false);
+
+	const candidate = (original: string, replacement: string, kind: RevisionEdit['kind'], confidence: RevisionEdit['confidence'] = 'Medium'): RevisionEdit =>
+		({ start: 0, end: original.length, original, replacement, kind, confidence });
+	eq('safety rejects a candidate that changes a factual value', revisionScore(candidate('12.5%', '14.5%', 'Grammar')), null);
+	eq('safety rejects a candidate that removes uncertainty', revisionScore(candidate('may suggest', 'shows', 'Clarity')), null);
+	eq('safety rejects restructuring that discards a content word', revisionScore(candidate('I recorded attendance', 'I recorded scores', 'Sentence restructuring')), null);
+	const grammar = candidate('has', 'have', 'Grammar', 'High');
+	eq('overlapping candidates prefer grammar even when generated last',
+		selectRevisionEdits([], [candidate('has', 'holds', 'Vocabulary'), grammar]), [grammar]);
+	const gap: RevisionEdit = { ...candidate(' ', '', 'Punctuation'), start: 4, end: 5 };
+	check('final validation blocks edits that attach text to a locked span',
+		!preservesProtectedSpans('used DOI', 'usedDOI', [gap], [{ start: 5, end: 8 }]));
 
 	const originalFetch = global.fetch;
 	try {

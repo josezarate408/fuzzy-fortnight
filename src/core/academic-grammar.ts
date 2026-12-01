@@ -12,7 +12,19 @@ const PREPOSITIONS: Record<string, string> = {
 	'responsible': 'for',
 };
 
+const INFINITIVES: Record<string, string> = {
+	analyzing: 'analyze', analysing: 'analyse', examining: 'examine', reviewing: 'review',
+	editing: 'edit', coding: 'code', measuring: 'measure', reporting: 'report', comparing: 'compare',
+};
+
 export function correctAcademicGrammar(line: string, visible: string, correct: Correct): void {
+	for (const match of visible.matchAll(/(?:^|[.!?] +)(The (?:aim|purpose) was to (?:collect|review|measure|compare|code|document) [a-z]+, )(analy[sz]ing|examining|reviewing|editing|coding|measuring|reporting|comparing)( [a-z]+, and )(analy[sz]ing|examining|reviewing|editing|coding|measuring|reporting|comparing)(?= [a-z]+[.!](?: |$))/g)) {
+		const [, prefix, second, between, third] = match;
+		const at = match.index + match[0].length - prefix!.length - second!.length - between!.length - third!.length;
+		correct(at + prefix!.length, second!, INFINITIVES[second!]!);
+		correct(at + prefix!.length + second!.length + between!.length, third!, INFINITIVES[third!]!);
+	}
+
 	for (const match of line.matchAll(/\b([Aa]n?) (hour|honest|honor|honour|heir|university|uniform|European|one-(?:time|year|day))\b/g)) {
 		const [, article, word] = match;
 		const expected = /^(?:hour|honest|honor|honour|heir)$/.test(word!) ? 'an' : 'a';

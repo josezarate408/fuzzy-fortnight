@@ -165,12 +165,17 @@ try {
 		press('Apply to note', cards()[0]);
 		check(editor.getValue() === 'We have received the update. It may help (Lee, 2024).', 'Pasted draft can be inserted at the note cursor');
 
-		type(input, 'The data was collected from four school. We used a questionnaire.');
+		type(input, 'The data was collected from four school. We used a questionnaire. We used a standard procedure.');
 		press('Academic proofread');
-		check(clean(cards()[0]) === 'The data were collected from four schools. We used a questionnaire.', 'Academic proofread fixes agreement and keeps wording');
+		check(clean(cards()[0]) === 'The data were collected from four schools. We used a questionnaire. We used a standard procedure.', 'Academic proofread fixes agreement and keeps wording');
 		press('Paraphrase');
-		check(cards().length === 3 && clean(cards()[1]).includes('We employed a questionnaire.'), 'Paraphrase uses the contextual synonym bank automatically');
+		check(cards().length === 3 && clean(cards()[1]).includes('We employed a standard procedure.'), 'Paraphrase uses the contextual synonym bank automatically');
 		check(cards()[1].querySelector('mark.reword-highlight-wording')?.textContent === 'employed', 'Contextual word changes are highlighted');
+		type(input, 'The questionnaire and the interview were available. It was brief.');
+		press('Paraphrase');
+		check(panel.textContent.includes('Check the pronoun reference.'), 'The editor flags ambiguous references for review');
+		check(clean(cards()[2]).endsWith('It was brief.'), 'The editor preserves the ambiguous text');
+
 		const importFixture = ${JSON.stringify(phrasebankBytes)};
 		if (importFixture) {
 			phrasebank.open = true;

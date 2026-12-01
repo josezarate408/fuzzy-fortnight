@@ -1,4 +1,6 @@
-import { protectedSpans } from './revision-protection';
+import { protectedSpans, QUALIFICATION_PATTERN } from './revision-protection';
+import { analyzeRevision, findAmbiguousReferences } from './revision-analysis';
+import { preservesProtectedSpans, selectRevisionEdits } from './revision-safety';
 import { correctAcademicGrammar } from './academic-grammar';
 import { contextualWording } from './revision-wording';
 import type { TextSpan } from './revision-protection';
@@ -8,7 +10,7 @@ export const REVISION_LEVELS = ['Light', 'Moderate', 'Substantial'] as const;
 export type RevisionLevel = (typeof REVISION_LEVELS)[number];
 export type Confidence = 'High' | 'Medium';
 type ChangeKind = 'Spelling' | 'Grammar' | 'Punctuation' | 'Repetition removal'
-	| 'Sentence restructuring' | 'Transition improvement' | 'Clarity';
+	| 'Sentence restructuring' | 'Transition improvement' | 'Clarity' | 'Vocabulary' | 'Reference clarification';
 
 export interface RevisionEdit extends TextSpan {
 	original: string;
@@ -23,7 +25,10 @@ export interface RevisionOption {
 	text: string;
 	confidence: Confidence;
 	fallback: boolean;
+	ambiguousReference: boolean;
 }
+
+const DUPLICATED_WORDS = new Set(['also', 'then', 'with', 'from', 'into']);
 
 const SUBJECT = /(?:I\b|(?:we|they|he|she|it|you)\b)/;
 const AFTER_DID = new Map([
@@ -68,10 +73,11 @@ export function reviseText(
 	versions: Partial<Record<RevisionLevel, number>> = {},
 ): RevisionOption[] {
 	const locked = protectedSpans(text, protectedPhrases);
+	const lines = analyzeRevision(text, locked);
+	const ambiguousReference = findAmbiguousReferences(lines);
 	const edits: RevisionEdit[][] = [[], [], []];
 	const byLevel = (rank: number) => edits[rank]!;
 	let lockCursor = 0;
-	let lineEditStart: number[] = [];
 
 	function add(rank: number, start: number, original: string, replacement: string,
 		kind: ChangeKind, confidence: Confidence = 'Medium'): boolean {
@@ -82,12 +88,7 @@ export function reviseText(
 			if (span.start >= end) break;
 			if (span.end > start) return false;
 		}
-		const level = byLevel(rank);
-		for (let i = lineEditStart[rank]!; i < level.length; i++) {
-			const edit = level[i]!;
-			if (start < edit.end && end > edit.start) return false;
-		}
-		level.push({ start, end, original, replacement, kind, confidence });
+		byLevel(rank).push({ start, end, original, replacement, kind, confidence });
 		return true;
 	}
 
@@ -102,10 +103,10 @@ export function reviseText(
 		'g',
 	);
 	const passive = new RegExp(
-		`The ([a-z]+(?: [a-z]+){0,5}) (?:was|were) (reviewed|completed|submitted|checked|prepared|approved|signed|recorded|measured) by (me|us|them)(?=[.!?](?:[ \t]|$))`,
+		`The ([a-z]+(?: [a-z]+){0,5}) (?:was|were) (reviewed|completed|submitted|checked|prepared|approved|signed|recorded|measured) by (me|us)(?=\\.(?:[ \t]|$))`,
 		'g',
 	);
-	const agents = { me: 'I', us: 'We', them: 'They' } as const;
+	const agents = { me: 'I', us: 'We' } as const;
 	const joins = /\.([ \t]+)(However|Nevertheless|Therefore|Consequently|In contrast|In addition)(?=, (?:I|we|they|he|she|it|you)\b)/g;
 	const split = /;([ \t]+)(however|nevertheless|therefore|consequently|in contrast|in addition)(?=, (?:I|we|they|he|she|it|you)\b)/g;
 	const purpose = /In order to(?= [a-z]+)/g;
@@ -113,26 +114,18 @@ export function reviseText(
 		&& entry.group === 'Linking phrases')?.alternatives ?? [];
 	const suggestWording = contextualWording(bank);
 
-	// Scan editable lines, then use sentence boundaries inside each line.
-	// Keeping line endings out of edits preserves paragraphs and Markdown.
-	for (const lineMatch of text.matchAll(/[^\r\n]+/g)) {
-		const line = lineMatch[0];
-		const offset = lineMatch.index;
-		lineEditStart = edits.map((level) => level.length);
-		while (locked[lockCursor] && locked[lockCursor]!.end <= offset) lockCursor++;
-		const lineEnd = offset + line.length;
-		let visible = '';
-		let cursor = offset;
-		for (let i = lockCursor; i < locked.length; i++) {
-			const span = locked[i]!;
-			if (span.start >= lineEnd) break;
-			const start = Math.max(cursor, span.start);
-			const end = Math.min(lineEnd, span.end);
-			visible += text.slice(cursor, start) + '\0'.repeat(end - start);
-			cursor = end;
+	const phraseContexts = new Map<string, Map<string, number>>();
+	let currentParagraph = -1;
+	let seenExample = false;
+	for (const { text: line, visible, offset, paragraph, sentences, tokens } of lines) {
+		if (paragraph !== currentParagraph) {
+			currentParagraph = paragraph;
+			phraseContexts.clear();
+			seenExample = false;
 		}
-		visible += text.slice(cursor, lineEnd);
-		if (!visible.trim()) continue;
+		const moderateBefore = byLevel(1).length;
+		const substantialBefore = byLevel(2).length;
+		while (locked[lockCursor] && locked[lockCursor]!.end <= offset) lockCursor++;
 
 		const edit = (rank: number, at: number, original: string, replacement: string,
 			kind: ChangeKind, confidence?: Confidence) =>
@@ -185,6 +178,16 @@ export function reviseText(
 			edit(0, match.index + 1, match[1]!, '', 'Punctuation', 'High');
 		}
 
+		for (let index = 0; index < tokens.length - 2; index++) {
+			const first = tokens[index]!;
+			const gap = tokens[index + 1]!;
+			const second = tokens[index + 2]!;
+			if (first.kind === 'word' && first.partOfSpeech === 'other' && DUPLICATED_WORDS.has(first.text)
+				&& second.text === first.text && /^[ \t]+$/.test(gap.text)) {
+				edit(0, gap.start, gap.text + second.text, '', 'Repetition removal', 'High');
+			}
+		}
+
 		for (const match of visible.matchAll(introductory)) {
 			if (!isSentenceStart(visible, match.index)) continue;
 			const marker = match[1]!;
@@ -203,6 +206,13 @@ export function reviseText(
 				edit(1, match.index + verb!.length, redundant!, '', 'Repetition removal');
 			}
 		}
+		// The preceding sentence names exactly one concrete object and
+		// the following predicate can take that object as its subject.
+		for (const match of visible.matchAll(/(?:^|[.!?] +)(The (?:questionnaire|survey|protocol|report|draft|manuscript|appendix)) was (?:prepared|revised|finalized|approved)\. +(This)(?= was (?:then )?(?:distributed|circulated|emailed)\b)/g)) {
+			const pronoun = match[2]!;
+			edit(1, match.index + match[0].length - pronoun.length, pronoun, match[1]!, 'Reference clarification');
+		}
+
 		for (const match of visible.matchAll(reflectiveContrast)) {
 			const before = visible.slice(0, match.index).split(/[.!?]/).pop() ?? '';
 			if (!/^\s*(?:I was|We were) (?:surprised|pleased|relieved|disappointed|concerned|impressed|frustrated) (?:by|with|about|at) \S/.test(before)) continue;
@@ -253,47 +263,47 @@ export function reviseText(
 			edit(2, match.index, match[0], `; ${match[2]!.toLowerCase()}`, 'Sentence restructuring');
 		}
 
-		// A syntax-matched connective may accompany structural edits in
-		// an alternate version. No content-word synonym is auto-applied.
-		const moderateStructural = byLevel(1).slice(lineEditStart[1]).some((change) => change.kind === 'Sentence restructuring');
-		const substantialStructural = byLevel(2).length > lineEditStart[2]!;
-		if (transitionPool.includes('for instance')) {
+		// A repeated connective can vary in an alternate version when
+		// the passage already contains a structural improvement.
+		const moderateStructural = byLevel(1).slice(moderateBefore).some((change) => change.kind === 'Sentence restructuring');
+		const substantialStructural = byLevel(2).length > substantialBefore;
+		for (const match of visible.matchAll(/For example(?=, )/g)) {
+			if (!isSentenceStart(visible, match.index)) continue;
+			const repeated = seenExample;
+			seenExample = true;
+			if (!repeated || !transitionPool.includes('for instance')) continue;
 			for (const rank of [1, 2]) {
 				const level = REVISION_LEVELS[rank]!;
 				if (!(versions[level] ?? 0) || (versions[level] ?? 0) % 2 === 0) continue;
 				if (rank === 1 ? !moderateStructural : !moderateStructural && !substantialStructural) continue;
-				const example = /For example(?=, )/g;
-				for (const match of visible.matchAll(example)) {
-					if (!isSentenceStart(visible, match.index)) continue;
-					edit(rank, match.index, match[0], 'For instance', 'Transition improvement');
-				}
+				edit(rank, match.index, match[0], 'For instance', 'Transition improvement');
 			}
 		}
-		const wording = suggestWording(visible);
+		const wording = suggestWording(visible).filter((choice) => {
+			const sentence = sentences.find((span) => choice.start >= span.start && choice.start < span.end);
+			if (!sentence) return false;
+			const sentencePosition = offset + sentence.start;
+			const prior = phraseContexts.get(choice.headword) ?? new Map<string, number>();
+			phraseContexts.set(choice.headword, prior);
+			const repeatedInDifferentContext = [...prior].some(([context, location]) => context !== choice.contextKey && location !== sentencePosition);
+			if (!prior.has(choice.contextKey)) prior.set(choice.contextKey, sentencePosition);
+			return repeatedInDifferentContext && !Array.from(line.slice(sentence.start, sentence.end).matchAll(QUALIFICATION_PATTERN)).length;
+		});
 		if (wording.length) {
-			const index = (versions.Moderate ?? 0) % wording.length;
-			const change = wording[index]!;
-			edit(1, change.start, change.original, change.replacement, 'Clarity');
+			const change = wording[(versions.Moderate ?? 0) % wording.length]!;
+			edit(1, change.start, change.original, change.replacement, 'Vocabulary');
 		}
 	}
 
-	const light = byLevel(0).sort((a, b) => a.start - b.start);
-	const merge = (base: RevisionEdit[], candidates: RevisionEdit[]) => {
-		const sorted = [...base, ...candidates].sort((a, b) => a.start - b.start || a.end - b.end);
-		// Earlier levels win on overlaps so a structural edit cannot
-		// reintroduce an error already corrected by a lighter option.
-		const rejected = new Set<RevisionEdit>();
-		let baseIndex = 0;
-		for (const candidate of sorted) {
-			while (base[baseIndex] && base[baseIndex]!.end <= candidate.start) baseIndex++;
-			const overlap = base[baseIndex];
-			if (overlap && candidate !== overlap && candidate.start < overlap.end && candidate.end > overlap.start) rejected.add(candidate);
-		}
-		return sorted.filter((candidate) => !rejected.has(candidate));
+	const safeEdits = (base: RevisionEdit[], candidates: RevisionEdit[]): RevisionEdit[] => {
+		const selected = selectRevisionEdits(base, candidates);
+		return preservesProtectedSpans(text, renderRevision(text, selected), selected, locked) ? selected : base;
 	};
-	const moderate = merge(light, byLevel(1));
-	const substantial = merge(moderate, byLevel(2));
-	const fallback = !substantial.some((edit) => edit.kind === 'Sentence restructuring' && !moderate.includes(edit));
+	const light = safeEdits([], byLevel(0));
+	const moderate = safeEdits(light, byLevel(1));
+	const substantial = safeEdits(moderate, byLevel(2));
+	const moderateEdits = new Set(moderate);
+	const fallback = !substantial.some((edit) => edit.kind === 'Sentence restructuring' && !moderateEdits.has(edit));
 
 	return REVISION_LEVELS.map((level, index) => {
 		const changes = [light, moderate, fallback ? moderate : substantial][index]!;
@@ -303,6 +313,7 @@ export function reviseText(
 			text: renderRevision(text, changes),
 			confidence: changes.some((edit) => edit.confidence === 'Medium') ? 'Medium' : 'High',
 			fallback: level === 'Substantial' && fallback,
+			ambiguousReference,
 		};
 	});
 }

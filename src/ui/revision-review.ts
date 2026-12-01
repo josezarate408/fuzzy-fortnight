@@ -21,6 +21,8 @@ function highlightKind(edit: RevisionEdit): keyof typeof HIGHLIGHT_LABELS {
 	switch (edit.kind) {
 		case 'Sentence restructuring': return 'structure';
 		case 'Clarity':
+		case 'Vocabulary':
+		case 'Reference clarification':
 		case 'Transition improvement':
 		case 'Repetition removal': return 'wording';
 		default: return 'grammar';
@@ -42,6 +44,9 @@ export function renderRevisionReview(
 			? 'Choose a preview below. Apply to note writes it into your note.'
 			: 'The available rules found no safe edits for this text.',
 	});
+	if (review.options.some((option) => option.ambiguousReference)) {
+		container.createDiv({ cls: 'reword-note', text: 'Check the pronoun reference. More than one noun in the preceding sentence could be its antecedent.' });
+	}
 	const kinds = new Set(review.options.flatMap((option) => option.edits.filter((edit) => edit.replacement).map(highlightKind)));
 	if (kinds.size) {
 		const legend = container.createDiv({ cls: 'reword-highlight-legend', attr: { 'aria-label': 'Edit colors' } });

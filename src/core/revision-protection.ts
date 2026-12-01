@@ -3,6 +3,8 @@ export interface TextSpan {
 	end: number;
 }
 
+export const QUALIFICATION_PATTERN = /\b(?:may (?:demonstrate|be associated with)|(?:appear|appears|appeared) to (?:show|suggest|indicate|demonstrate)|may|might|could|appear(?:s|ed)?|suggest(?:s|ed)?|likely|unlikely|possibly|possible|uncertain(?:ty)?|seem(?:s|ed)?|tends?\s+to|tended\s+to|indicate(?:s|d)?|discuss(?:es|ed)?|not|never|no|only|unless|at least|at most|approximately|roughly|partially|somewhat|potentially|perhaps|associated with|consistent with)\b|\b[\p{L}]+n['’]t\b/giu;
+
 const PROTECTED_PATTERNS = [
 	// Layout, Markdown, and references. Preserve the whole line for syntax
 	// whose interpretation depends on spacing or punctuation.
@@ -15,13 +17,17 @@ const PROTECTED_PATTERNS = [
 	/^\s*<(?:!--|\/?[A-Za-z][^>]*>).*$/gm,
 	/\[\[[^\r\n]*?\]\]|!?\[[^\r\n\]]*\](?:\([^\r\n)]*\)|\[[^\r\n\]]*\])?|\([^()\r\n]*\)/g,
 	/\b(?:https?:\/\/|www\.|doi:\s*|10\.\d{4,9}\/)[^\s<>"“”]+|\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/gi,
+	/\bfile (?:called|named) [\p{L}\p{N}_ -]+\.(?:txt|md|pdf|docx|xlsx?|csv|tsv|json|png|jpe?g|zip)\b/giu,
 	/`+`?[^`]*`+|\$\$[\s\S]*?\$\$|\$[^\r\n$]+\$|\*\*[^\r\n*]+\*\*|__[^\r\n_]+__|\*[^\r\n*]+\*|_[^\r\n_]+_/g,
 	/“[\s\S]*?”|"(?:\\.|[^"\\])*"|«[\s\S]*?»/g,
 	/(?:^|[^\p{L}\p{N}])[‘'][^\r\n]*?[^\s][’'](?![\p{L}\p{N}])/gu,
 	/\b(?:e\.g\.|i\.e\.|et al\.|(?:Dr|Mr|Mrs|Ms|Prof|Fig|Eq|vs|etc)\.)|\b(?:[A-Z]\.){2,}|\b[A-Z]\.\s+(?=[A-Z])/g,
 	/\b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\.|Feb\.|Mar\.|Apr\.|Jun\.|Jul\.|Aug\.|Sep\.|Sept\.|Oct\.|Nov\.|Dec\.)\s+\d{1,2}\b/gi,
 	/[\p{L}\p{N}]+(?:[-‑–_/.][\p{L}\p{N}]+)+|[\p{L}\p{N}_]*\p{N}[\p{L}\p{N}_.]*|\b[A-Z]{2,}\b|\b[A-Z][a-z]+(?:[ \t]+[A-Z][a-z]+)+\b/gu,
-	/\b(?:may|might|could|suggests?|suggested|appears?|appeared|likely|unlikely|possibly|possible|uncertain(?:ty)?|seems?|seemed|tends?\s+to|tended\s+to|indicates?|indicated|discuss(?:es|ed)?|not|never|no|only)\b/giu,
+	QUALIFICATION_PATTERN,
+	/\b(?:Dr|Mr|Mrs|Ms|Prof)\. [\p{Lu}][\p{L}’'-]+/gu,
+	/\b[\p{Ll}]+[\p{Lu}][\p{L}\p{N}]*\b/gu,
+	/\b(?:hazard ratio|odds ratio|confidence interval|effect size|standard deviation|standard error|self-efficacy|theory of planned behavior|working memory|thematic analysis)\b/giu,
 	/\bwork permits?\b/gi,
 ];
 
