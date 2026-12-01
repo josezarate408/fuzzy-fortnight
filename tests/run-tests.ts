@@ -11,6 +11,7 @@ import {
 import {
 	allAlternatives,
 	lookupWord,
+	normalizeLookupSelection,
 	normalizeLookupWord,
 } from '../src/core/bank';
 import { checkApplyTarget, resolveTarget } from '../src/core/target';
@@ -23,7 +24,8 @@ import {
 	isSupportedFile,
 } from '../src/core/extract';
 import { PARAPHRASES } from '../src/data';
-import { BANK } from '../src/data';
+import { BANK, SYNONYM_BANK } from '../src/data';
+import { mergePhrasebank, searchPhrasebank } from '../src/core/phrasebank';
 import type { ParaphraseEntry } from '../src/core/types';
 import {
 	clearChoices,
@@ -936,6 +938,19 @@ if (tapHelpSwap) {
 		tapRender,
 	);
 }
+
+const referenceSynonyms = SYNONYM_BANK.slice(BANK.length);
+eq('categorized synonym reference retains every entry', referenceSynonyms.length, 166);
+eq('categorized synonym reference retains every listed alternative', referenceSynonyms.reduce((sum, entry) => sum + entry.alternatives.length, 0), 671);
+eq('categorized synonym reference retains all categories', new Set(referenceSynonyms.map((entry) => entry.group)).size, 19);
+const importedPhrase = lookupWord(normalizeLookupSelection('“Build consensus,”'), SYNONYM_BANK);
+check('synonyms can look up a selected phrase and preserve its category', importedPhrase.matches.some((entry) =>
+	entry.group === 'Executive Leadership Language' && entry.alternatives.includes('foster agreement')));
+const firstPhrase = { group: 'Article sections', category: 'Methods', topic: 'Procedure', text: 'We started by …', pattern: false };
+const secondPhrase = { group: 'Article sections', category: 'Results', topic: '', text: 'We observed …', pattern: false };
+eq('reimporting a phrasebank retains earlier entries and avoids duplicates', mergePhrasebank([firstPhrase], [firstPhrase, secondPhrase]), [firstPhrase, secondPhrase]);
+eq('phrasebank search matches body, group and topic with a category filter', searchPhrasebank([firstPhrase, secondPhrase], 'Methods', 'ARTICLE procedure started'), [firstPhrase]);
+eq('phrasebank respects the selected category', searchPhrasebank([firstPhrase, secondPhrase], 'Results', 'Procedure'), []);
 
 runRevisionTests(check, eq);
 

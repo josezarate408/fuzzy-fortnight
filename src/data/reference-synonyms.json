@@ -1,0 +1,1835 @@
+[
+	{
+		"headword": "friend",
+		"register": "Reference",
+		"group": "Relationships & Social Interaction",
+		"alternatives": [
+			"companion",
+			"confidant",
+			"ally",
+			"associate",
+			"comrade"
+		]
+	},
+	{
+		"headword": "relationship",
+		"register": "Reference",
+		"group": "Relationships & Social Interaction",
+		"alternatives": [
+			"bond",
+			"connection",
+			"affiliation",
+			"association",
+			"rapport"
+		]
+	},
+	{
+		"headword": "support",
+		"register": "Reference",
+		"group": "Relationships & Social Interaction",
+		"alternatives": [
+			"encourage",
+			"bolster",
+			"reinforce",
+			"sustain",
+			"champion"
+		]
+	},
+	{
+		"headword": "trust",
+		"register": "Reference",
+		"group": "Relationships & Social Interaction",
+		"alternatives": [
+			"confidence",
+			"faith",
+			"reliance",
+			"assurance"
+		]
+	},
+	{
+		"headword": "respect",
+		"register": "Reference",
+		"group": "Relationships & Social Interaction",
+		"alternatives": [
+			"esteem",
+			"admiration",
+			"regard",
+			"deference"
+		]
+	},
+	{
+		"headword": "cooperation",
+		"register": "Reference",
+		"group": "Relationships & Social Interaction",
+		"alternatives": [
+			"collaboration",
+			"partnership",
+			"coordination",
+			"teamwork",
+			"alliance"
+		]
+	},
+	{
+		"headword": "influence",
+		"register": "Reference",
+		"group": "Relationships & Social Interaction",
+		"alternatives": [
+			"sway",
+			"leverage",
+			"persuasion",
+			"clout"
+		]
+	},
+	{
+		"headword": "gossip",
+		"register": "Reference",
+		"group": "Relationships & Social Interaction",
+		"alternatives": [
+			"tell tales",
+			"spread rumors",
+			"hold court",
+			"chatter"
+		]
+	},
+	{
+		"headword": "reconcile",
+		"register": "Reference",
+		"group": "Relationships & Social Interaction",
+		"alternatives": [
+			"mend relations",
+			"settle differences",
+			"restore harmony",
+			"make peace"
+		]
+	},
+	{
+		"headword": "reject",
+		"register": "Reference",
+		"group": "Relationships & Social Interaction",
+		"alternatives": [
+			"rebuff",
+			"dismiss",
+			"spurn",
+			"repel"
+		]
+	},
+	{
+		"headword": "lead",
+		"register": "Reference",
+		"group": "Leadership & Authority",
+		"alternatives": [
+			"spearhead",
+			"direct",
+			"guide",
+			"command",
+			"head"
+		]
+	},
+	{
+		"headword": "manage",
+		"register": "Reference",
+		"group": "Leadership & Authority",
+		"alternatives": [
+			"oversee",
+			"supervise",
+			"administer",
+			"coordinate"
+		]
+	},
+	{
+		"headword": "authority",
+		"register": "Reference",
+		"group": "Leadership & Authority",
+		"alternatives": [
+			"command",
+			"standing",
+			"jurisdiction",
+			"imperium"
+		]
+	},
+	{
+		"headword": "govern",
+		"register": "Reference",
+		"group": "Leadership & Authority",
+		"alternatives": [
+			"rule",
+			"preside over",
+			"regulate",
+			"administer"
+		]
+	},
+	{
+		"headword": "delegate",
+		"register": "Reference",
+		"group": "Leadership & Authority",
+		"alternatives": [
+			"assign",
+			"entrust",
+			"designate",
+			"commission"
+		]
+	},
+	{
+		"headword": "inspire",
+		"register": "Reference",
+		"group": "Leadership & Authority",
+		"alternatives": [
+			"motivate",
+			"encourage",
+			"actuate",
+			"stimulate"
+		]
+	},
+	{
+		"headword": "control",
+		"register": "Reference",
+		"group": "Leadership & Authority",
+		"alternatives": [
+			"command",
+			"dominate",
+			"direct",
+			"wield authority"
+		]
+	},
+	{
+		"headword": "decision",
+		"register": "Reference",
+		"group": "Leadership & Authority",
+		"alternatives": [
+			"determination",
+			"resolution",
+			"judgment",
+			"verdict"
+		]
+	},
+	{
+		"headword": "responsibility",
+		"register": "Reference",
+		"group": "Leadership & Authority",
+		"alternatives": [
+			"obligation",
+			"duty",
+			"accountability",
+			"charge"
+		]
+	},
+	{
+		"headword": "vision",
+		"register": "Reference",
+		"group": "Leadership & Authority",
+		"alternatives": [
+			"foresight",
+			"aspiration",
+			"objective",
+			"mission"
+		]
+	},
+	{
+		"headword": "work",
+		"register": "Reference",
+		"group": "Business & Professional Language",
+		"alternatives": [
+			"labor",
+			"endeavor",
+			"undertake",
+			"perform"
+		]
+	},
+	{
+		"headword": "career",
+		"register": "Reference",
+		"group": "Business & Professional Language",
+		"alternatives": [
+			"profession",
+			"vocation",
+			"occupation",
+			"calling"
+		]
+	},
+	{
+		"headword": "goal",
+		"register": "Reference",
+		"group": "Business & Professional Language",
+		"alternatives": [
+			"objective",
+			"ambition",
+			"target",
+			"aspiration"
+		]
+	},
+	{
+		"headword": "project",
+		"register": "Reference",
+		"group": "Business & Professional Language",
+		"alternatives": [
+			"initiative",
+			"undertaking",
+			"enterprise",
+			"venture"
+		]
+	},
+	{
+		"headword": "improve",
+		"register": "Reference",
+		"group": "Business & Professional Language",
+		"alternatives": [
+			"optimize",
+			"refine",
+			"enhance",
+			"streamline"
+		]
+	},
+	{
+		"headword": "efficiency",
+		"register": "Reference",
+		"group": "Business & Professional Language",
+		"alternatives": [
+			"productivity",
+			"effectiveness",
+			"competence",
+			"proficiency"
+		]
+	},
+	{
+		"headword": "profit",
+		"register": "Reference",
+		"group": "Business & Professional Language",
+		"alternatives": [
+			"gain",
+			"return",
+			"earnings",
+			"revenue"
+		]
+	},
+	{
+		"headword": "invest",
+		"register": "Reference",
+		"group": "Business & Professional Language",
+		"alternatives": [
+			"allocate resources",
+			"commit capital",
+			"finance",
+			"fund"
+		]
+	},
+	{
+		"headword": "negotiate",
+		"register": "Reference",
+		"group": "Business & Professional Language",
+		"alternatives": [
+			"bargain",
+			"mediate",
+			"deliberate",
+			"confer"
+		]
+	},
+	{
+		"headword": "professional",
+		"register": "Reference",
+		"group": "Business & Professional Language",
+		"alternatives": [
+			"competent",
+			"skilled",
+			"accomplished",
+			"seasoned"
+		]
+	},
+	{
+		"headword": "compete",
+		"register": "Reference",
+		"group": "Conflict & Competition",
+		"alternatives": [
+			"contend",
+			"rival",
+			"vie",
+			"challenge"
+		]
+	},
+	{
+		"headword": "attack",
+		"register": "Reference",
+		"group": "Conflict & Competition",
+		"alternatives": [
+			"assail",
+			"besiege",
+			"confront",
+			"strike"
+		]
+	},
+	{
+		"headword": "defend",
+		"register": "Reference",
+		"group": "Conflict & Competition",
+		"alternatives": [
+			"protect",
+			"safeguard",
+			"shield",
+			"mount a defense"
+		]
+	},
+	{
+		"headword": "oppose",
+		"register": "Reference",
+		"group": "Conflict & Competition",
+		"alternatives": [
+			"resist",
+			"challenge",
+			"contest",
+			"counter"
+		]
+	},
+	{
+		"headword": "victory",
+		"register": "Reference",
+		"group": "Conflict & Competition",
+		"alternatives": [
+			"triumph",
+			"conquest",
+			"success",
+			"win"
+		]
+	},
+	{
+		"headword": "defeat",
+		"register": "Reference",
+		"group": "Conflict & Competition",
+		"alternatives": [
+			"overcome",
+			"overpower",
+			"subdue",
+			"vanquish"
+		]
+	},
+	{
+		"headword": "dispute",
+		"register": "Reference",
+		"group": "Conflict & Competition",
+		"alternatives": [
+			"disagreement",
+			"conflict",
+			"contention",
+			"argument"
+		]
+	},
+	{
+		"headword": "rival",
+		"register": "Reference",
+		"group": "Conflict & Competition",
+		"alternatives": [
+			"competitor",
+			"adversary",
+			"opponent",
+			"challenger"
+		]
+	},
+	{
+		"headword": "struggle",
+		"register": "Reference",
+		"group": "Conflict & Competition",
+		"alternatives": [
+			"endeavor",
+			"effort",
+			"hardship",
+			"battle"
+		]
+	},
+	{
+		"headword": "failure",
+		"register": "Reference",
+		"group": "Conflict & Competition",
+		"alternatives": [
+			"setback",
+			"disappointment",
+			"collapse",
+			"defeat"
+		]
+	},
+	{
+		"headword": "power",
+		"register": "Reference",
+		"group": "Power & Influence",
+		"alternatives": [
+			"authority",
+			"dominion",
+			"control",
+			"influence"
+		]
+	},
+	{
+		"headword": "influence",
+		"register": "Reference",
+		"group": "Power & Influence",
+		"alternatives": [
+			"leverage",
+			"persuasion",
+			"sway",
+			"impact"
+		]
+	},
+	{
+		"headword": "dominance",
+		"register": "Reference",
+		"group": "Power & Influence",
+		"alternatives": [
+			"supremacy",
+			"command",
+			"ascendancy",
+			"superiority"
+		]
+	},
+	{
+		"headword": "reputation",
+		"register": "Reference",
+		"group": "Power & Influence",
+		"alternatives": [
+			"standing",
+			"prestige",
+			"stature",
+			"distinction"
+		]
+	},
+	{
+		"headword": "prestige",
+		"register": "Reference",
+		"group": "Power & Influence",
+		"alternatives": [
+			"prominence",
+			"eminence",
+			"honor",
+			"renown"
+		]
+	},
+	{
+		"headword": "fame",
+		"register": "Reference",
+		"group": "Power & Influence",
+		"alternatives": [
+			"celebrity",
+			"notoriety",
+			"recognition",
+			"acclaim"
+		]
+	},
+	{
+		"headword": "wealth",
+		"register": "Reference",
+		"group": "Power & Influence",
+		"alternatives": [
+			"affluence",
+			"prosperity",
+			"fortune",
+			"riches"
+		]
+	},
+	{
+		"headword": "status",
+		"register": "Reference",
+		"group": "Power & Influence",
+		"alternatives": [
+			"rank",
+			"position",
+			"station",
+			"importance"
+		]
+	},
+	{
+		"headword": "government",
+		"register": "Reference",
+		"group": "Politics, Law & Government",
+		"alternatives": [
+			"administration",
+			"regime",
+			"authority",
+			"state"
+		]
+	},
+	{
+		"headword": "law",
+		"register": "Reference",
+		"group": "Politics, Law & Government",
+		"alternatives": [
+			"legislation",
+			"statute",
+			"ordinance",
+			"regulation"
+		]
+	},
+	{
+		"headword": "justice",
+		"register": "Reference",
+		"group": "Politics, Law & Government",
+		"alternatives": [
+			"fairness",
+			"equity",
+			"impartiality",
+			"righteousness"
+		]
+	},
+	{
+		"headword": "policy",
+		"register": "Reference",
+		"group": "Politics, Law & Government",
+		"alternatives": [
+			"guideline",
+			"doctrine",
+			"framework",
+			"directive"
+		]
+	},
+	{
+		"headword": "citizen",
+		"register": "Reference",
+		"group": "Politics, Law & Government",
+		"alternatives": [
+			"resident",
+			"constituent",
+			"civilian",
+			"national"
+		]
+	},
+	{
+		"headword": "freedom",
+		"register": "Reference",
+		"group": "Politics, Law & Government",
+		"alternatives": [
+			"liberty",
+			"independence",
+			"autonomy",
+			"self-determination"
+		]
+	},
+	{
+		"headword": "rights",
+		"register": "Reference",
+		"group": "Politics, Law & Government",
+		"alternatives": [
+			"entitlements",
+			"privileges",
+			"protections",
+			"guarantees"
+		]
+	},
+	{
+		"headword": "vote",
+		"register": "Reference",
+		"group": "Politics, Law & Government",
+		"alternatives": [
+			"ballot",
+			"elect",
+			"choose",
+			"select"
+		]
+	},
+	{
+		"headword": "create",
+		"register": "Reference",
+		"group": "Creativity & Innovation",
+		"alternatives": [
+			"devise",
+			"originate",
+			"formulate",
+			"invent"
+		]
+	},
+	{
+		"headword": "innovation",
+		"register": "Reference",
+		"group": "Creativity & Innovation",
+		"alternatives": [
+			"breakthrough",
+			"advancement",
+			"novelty",
+			"development"
+		]
+	},
+	{
+		"headword": "imagine",
+		"register": "Reference",
+		"group": "Creativity & Innovation",
+		"alternatives": [
+			"envision",
+			"conceive",
+			"picture",
+			"dream"
+		]
+	},
+	{
+		"headword": "design",
+		"register": "Reference",
+		"group": "Creativity & Innovation",
+		"alternatives": [
+			"plan",
+			"engineer",
+			"draft",
+			"construct"
+		]
+	},
+	{
+		"headword": "original",
+		"register": "Reference",
+		"group": "Creativity & Innovation",
+		"alternatives": [
+			"novel",
+			"unique",
+			"inventive",
+			"unprecedented"
+		]
+	},
+	{
+		"headword": "inspiration",
+		"register": "Reference",
+		"group": "Creativity & Innovation",
+		"alternatives": [
+			"motivation",
+			"stimulus",
+			"influence",
+			"spark"
+		]
+	},
+	{
+		"headword": "artistic",
+		"register": "Reference",
+		"group": "Creativity & Innovation",
+		"alternatives": [
+			"expressive",
+			"imaginative",
+			"creative",
+			"aesthetic"
+		]
+	},
+	{
+		"headword": "change",
+		"register": "Reference",
+		"group": "Time, Change & Progress",
+		"alternatives": [
+			"alter",
+			"transform",
+			"modify",
+			"evolve"
+		]
+	},
+	{
+		"headword": "progress",
+		"register": "Reference",
+		"group": "Time, Change & Progress",
+		"alternatives": [
+			"advance",
+			"develop",
+			"improve",
+			"mature"
+		]
+	},
+	{
+		"headword": "begin",
+		"register": "Reference",
+		"group": "Time, Change & Progress",
+		"alternatives": [
+			"commence",
+			"initiate",
+			"launch",
+			"embark"
+		]
+	},
+	{
+		"headword": "end",
+		"register": "Reference",
+		"group": "Time, Change & Progress",
+		"alternatives": [
+			"conclude",
+			"terminate",
+			"finish",
+			"cease"
+		]
+	},
+	{
+		"headword": "future",
+		"register": "Reference",
+		"group": "Time, Change & Progress",
+		"alternatives": [
+			"prospect",
+			"outlook",
+			"expectation",
+			"destiny"
+		]
+	},
+	{
+		"headword": "past",
+		"register": "Reference",
+		"group": "Time, Change & Progress",
+		"alternatives": [
+			"history",
+			"heritage",
+			"tradition",
+			"precedent"
+		]
+	},
+	{
+		"headword": "growth",
+		"register": "Reference",
+		"group": "Time, Change & Progress",
+		"alternatives": [
+			"expansion",
+			"development",
+			"increase",
+			"advancement"
+		]
+	},
+	{
+		"headword": "delay",
+		"register": "Reference",
+		"group": "Time, Change & Progress",
+		"alternatives": [
+			"postpone",
+			"defer",
+			"suspend",
+			"stall"
+		]
+	},
+	{
+		"headword": "beautiful",
+		"register": "Reference",
+		"group": "Description & Appearance",
+		"alternatives": [
+			"attractive",
+			"exquisite",
+			"stunning",
+			"elegant"
+		]
+	},
+	{
+		"headword": "ugly",
+		"register": "Reference",
+		"group": "Description & Appearance",
+		"alternatives": [
+			"unsightly",
+			"unattractive",
+			"hideous",
+			"grotesque"
+		]
+	},
+	{
+		"headword": "large",
+		"register": "Reference",
+		"group": "Description & Appearance",
+		"alternatives": [
+			"immense",
+			"colossal",
+			"substantial",
+			"enormous"
+		]
+	},
+	{
+		"headword": "small",
+		"register": "Reference",
+		"group": "Description & Appearance",
+		"alternatives": [
+			"tiny",
+			"diminutive",
+			"compact",
+			"miniature"
+		]
+	},
+	{
+		"headword": "strong",
+		"register": "Reference",
+		"group": "Description & Appearance",
+		"alternatives": [
+			"robust",
+			"sturdy",
+			"resilient",
+			"powerful"
+		]
+	},
+	{
+		"headword": "weak",
+		"register": "Reference",
+		"group": "Description & Appearance",
+		"alternatives": [
+			"frail",
+			"feeble",
+			"fragile",
+			"delicate"
+		]
+	},
+	{
+		"headword": "fast",
+		"register": "Reference",
+		"group": "Description & Appearance",
+		"alternatives": [
+			"swift",
+			"rapid",
+			"brisk",
+			"speedy"
+		]
+	},
+	{
+		"headword": "slow",
+		"register": "Reference",
+		"group": "Description & Appearance",
+		"alternatives": [
+			"sluggish",
+			"leisurely",
+			"gradual",
+			"unhurried"
+		]
+	},
+	{
+		"headword": "clean",
+		"register": "Reference",
+		"group": "Description & Appearance",
+		"alternatives": [
+			"immaculate",
+			"pristine",
+			"spotless",
+			"tidy"
+		]
+	},
+	{
+		"headword": "dirty",
+		"register": "Reference",
+		"group": "Description & Appearance",
+		"alternatives": [
+			"filthy",
+			"grimy",
+			"contaminated",
+			"squalid"
+		]
+	},
+	{
+		"headword": "analyze",
+		"register": "Reference",
+		"group": "Academic & Literary Vocabulary",
+		"alternatives": [
+			"examine",
+			"evaluate",
+			"scrutinize",
+			"assess"
+		]
+	},
+	{
+		"headword": "interpret",
+		"register": "Reference",
+		"group": "Academic & Literary Vocabulary",
+		"alternatives": [
+			"explain",
+			"construe",
+			"decipher",
+			"translate"
+		]
+	},
+	{
+		"headword": "research",
+		"register": "Reference",
+		"group": "Academic & Literary Vocabulary",
+		"alternatives": [
+			"investigate",
+			"explore",
+			"study",
+			"inquire"
+		]
+	},
+	{
+		"headword": "theory",
+		"register": "Reference",
+		"group": "Academic & Literary Vocabulary",
+		"alternatives": [
+			"hypothesis",
+			"framework",
+			"proposition",
+			"model"
+		]
+	},
+	{
+		"headword": "concept",
+		"register": "Reference",
+		"group": "Academic & Literary Vocabulary",
+		"alternatives": [
+			"notion",
+			"principle",
+			"abstraction",
+			"idea"
+		]
+	},
+	{
+		"headword": "significant",
+		"register": "Reference",
+		"group": "Academic & Literary Vocabulary",
+		"alternatives": [
+			"noteworthy",
+			"substantial",
+			"consequential",
+			"meaningful"
+		]
+	},
+	{
+		"headword": "complex",
+		"register": "Reference",
+		"group": "Academic & Literary Vocabulary",
+		"alternatives": [
+			"intricate",
+			"sophisticated",
+			"multifaceted",
+			"elaborate"
+		]
+	},
+	{
+		"headword": "literature",
+		"register": "Reference",
+		"group": "Academic & Literary Vocabulary",
+		"alternatives": [
+			"writings",
+			"scholarship",
+			"works",
+			"canon"
+		]
+	},
+	{
+		"headword": "scholar",
+		"register": "Reference",
+		"group": "Academic & Literary Vocabulary",
+		"alternatives": [
+			"academic",
+			"intellectual",
+			"researcher",
+			"expert"
+		]
+	},
+	{
+		"headword": "analyze critically",
+		"register": "Reference",
+		"group": "Academic & Literary Vocabulary",
+		"alternatives": [
+			"evaluate",
+			"appraise",
+			"scrutinize",
+			"assess rigorously"
+		]
+	},
+	{
+		"headword": "lead",
+		"register": "Reference",
+		"group": "Executive Leadership Language",
+		"alternatives": [
+			"spearhead",
+			"orchestrate",
+			"direct",
+			"marshal",
+			"galvanize"
+		]
+	},
+	{
+		"headword": "influence",
+		"register": "Reference",
+		"group": "Executive Leadership Language",
+		"alternatives": [
+			"sway",
+			"shape",
+			"leverage",
+			"cultivate support for",
+			"command respect"
+		]
+	},
+	{
+		"headword": "delegate",
+		"register": "Reference",
+		"group": "Executive Leadership Language",
+		"alternatives": [
+			"entrust",
+			"assign",
+			"empower",
+			"commission"
+		]
+	},
+	{
+		"headword": "execute",
+		"register": "Reference",
+		"group": "Executive Leadership Language",
+		"alternatives": [
+			"implement",
+			"operationalize",
+			"carry out",
+			"fulfill"
+		]
+	},
+	{
+		"headword": "transform",
+		"register": "Reference",
+		"group": "Executive Leadership Language",
+		"alternatives": [
+			"revolutionize",
+			"reinvent",
+			"reform",
+			"overhaul"
+		]
+	},
+	{
+		"headword": "build consensus",
+		"register": "Reference",
+		"group": "Executive Leadership Language",
+		"alternatives": [
+			"unite",
+			"align stakeholders",
+			"foster agreement",
+			"secure buy-in"
+		]
+	},
+	{
+		"headword": "accountability",
+		"register": "Reference",
+		"group": "Executive Leadership Language",
+		"alternatives": [
+			"responsibility",
+			"ownership",
+			"stewardship",
+			"answerability"
+		]
+	},
+	{
+		"headword": "strategic",
+		"register": "Reference",
+		"group": "Executive Leadership Language",
+		"alternatives": [
+			"visionary",
+			"forward-thinking",
+			"calculated",
+			"long-range"
+		]
+	},
+	{
+		"headword": "improve",
+		"register": "Reference",
+		"group": "High-Impact Business Vocabulary",
+		"alternatives": [
+			"optimize",
+			"enhance",
+			"streamline",
+			"refine"
+		]
+	},
+	{
+		"headword": "growth",
+		"register": "Reference",
+		"group": "High-Impact Business Vocabulary",
+		"alternatives": [
+			"expansion",
+			"acceleration",
+			"advancement",
+			"development"
+		]
+	},
+	{
+		"headword": "opportunity",
+		"register": "Reference",
+		"group": "High-Impact Business Vocabulary",
+		"alternatives": [
+			"prospect",
+			"opening",
+			"avenue",
+			"possibility"
+		]
+	},
+	{
+		"headword": "challenge",
+		"register": "Reference",
+		"group": "High-Impact Business Vocabulary",
+		"alternatives": [
+			"obstacle",
+			"hurdle",
+			"impediment",
+			"constraint"
+		]
+	},
+	{
+		"headword": "customer",
+		"register": "Reference",
+		"group": "High-Impact Business Vocabulary",
+		"alternatives": [
+			"client",
+			"patron",
+			"consumer",
+			"stakeholder"
+		]
+	},
+	{
+		"headword": "revenue",
+		"register": "Reference",
+		"group": "High-Impact Business Vocabulary",
+		"alternatives": [
+			"earnings",
+			"proceeds",
+			"income",
+			"returns"
+		]
+	},
+	{
+		"headword": "partnership",
+		"register": "Reference",
+		"group": "High-Impact Business Vocabulary",
+		"alternatives": [
+			"alliance",
+			"collaboration",
+			"affiliation",
+			"coalition"
+		]
+	},
+	{
+		"headword": "innovation",
+		"register": "Reference",
+		"group": "High-Impact Business Vocabulary",
+		"alternatives": [
+			"breakthrough",
+			"advancement",
+			"disruption",
+			"evolution"
+		]
+	},
+	{
+		"headword": "competitive",
+		"register": "Reference",
+		"group": "High-Impact Business Vocabulary",
+		"alternatives": [
+			"advantageous",
+			"dominant",
+			"leading",
+			"differentiated"
+		]
+	},
+	{
+		"headword": "convince",
+		"register": "Reference",
+		"group": "Persuasive Speaking Vocabulary",
+		"alternatives": [
+			"persuade",
+			"sway",
+			"influence",
+			"prevail upon"
+		]
+	},
+	{
+		"headword": "support",
+		"register": "Reference",
+		"group": "Persuasive Speaking Vocabulary",
+		"alternatives": [
+			"substantiate",
+			"reinforce",
+			"validate",
+			"bolster"
+		]
+	},
+	{
+		"headword": "explain",
+		"register": "Reference",
+		"group": "Persuasive Speaking Vocabulary",
+		"alternatives": [
+			"clarify",
+			"expound",
+			"elucidate",
+			"illuminate"
+		]
+	},
+	{
+		"headword": "challenge",
+		"register": "Reference",
+		"group": "Persuasive Speaking Vocabulary",
+		"alternatives": [
+			"dispute",
+			"contest",
+			"question",
+			"refute"
+		]
+	},
+	{
+		"headword": "emphasize",
+		"register": "Reference",
+		"group": "Persuasive Speaking Vocabulary",
+		"alternatives": [
+			"underscore",
+			"accentuate",
+			"highlight",
+			"spotlight"
+		]
+	},
+	{
+		"headword": "recommend",
+		"register": "Reference",
+		"group": "Persuasive Speaking Vocabulary",
+		"alternatives": [
+			"advocate",
+			"endorse",
+			"champion",
+			"promote"
+		]
+	},
+	{
+		"headword": "oppose",
+		"register": "Reference",
+		"group": "Persuasive Speaking Vocabulary",
+		"alternatives": [
+			"object to",
+			"resist",
+			"challenge",
+			"counter"
+		]
+	},
+	{
+		"headword": "agreement",
+		"register": "Reference",
+		"group": "Persuasive Speaking Vocabulary",
+		"alternatives": [
+			"concurrence",
+			"accord",
+			"consensus",
+			"alignment"
+		]
+	},
+	{
+		"headword": "show",
+		"register": "Reference",
+		"group": "Powerful Verbs for Essays",
+		"alternatives": [
+			"demonstrate",
+			"illustrate",
+			"reveal",
+			"establish"
+		]
+	},
+	{
+		"headword": "use",
+		"register": "Reference",
+		"group": "Powerful Verbs for Essays",
+		"alternatives": [
+			"employ",
+			"utilize",
+			"apply",
+			"deploy"
+		]
+	},
+	{
+		"headword": "make",
+		"register": "Reference",
+		"group": "Powerful Verbs for Essays",
+		"alternatives": [
+			"create",
+			"construct",
+			"formulate",
+			"produce"
+		]
+	},
+	{
+		"headword": "get",
+		"register": "Reference",
+		"group": "Powerful Verbs for Essays",
+		"alternatives": [
+			"obtain",
+			"acquire",
+			"secure",
+			"attain"
+		]
+	},
+	{
+		"headword": "help",
+		"register": "Reference",
+		"group": "Powerful Verbs for Essays",
+		"alternatives": [
+			"assist",
+			"facilitate",
+			"enable",
+			"support"
+		]
+	},
+	{
+		"headword": "cause",
+		"register": "Reference",
+		"group": "Powerful Verbs for Essays",
+		"alternatives": [
+			"generate",
+			"induce",
+			"provoke",
+			"trigger"
+		]
+	},
+	{
+		"headword": "change",
+		"register": "Reference",
+		"group": "Powerful Verbs for Essays",
+		"alternatives": [
+			"transform",
+			"modify",
+			"alter",
+			"reshape"
+		]
+	},
+	{
+		"headword": "begin",
+		"register": "Reference",
+		"group": "Powerful Verbs for Essays",
+		"alternatives": [
+			"initiate",
+			"inaugurate",
+			"commence",
+			"launch"
+		]
+	},
+	{
+		"headword": "important",
+		"register": "Reference",
+		"group": "Academic Writing Power Words",
+		"alternatives": [
+			"significant",
+			"noteworthy",
+			"substantial",
+			"influential"
+		]
+	},
+	{
+		"headword": "different",
+		"register": "Reference",
+		"group": "Academic Writing Power Words",
+		"alternatives": [
+			"distinct",
+			"divergent",
+			"contrasting",
+			"dissimilar"
+		]
+	},
+	{
+		"headword": "similar",
+		"register": "Reference",
+		"group": "Academic Writing Power Words",
+		"alternatives": [
+			"analogous",
+			"comparable",
+			"parallel",
+			"corresponding"
+		]
+	},
+	{
+		"headword": "complex",
+		"register": "Reference",
+		"group": "Academic Writing Power Words",
+		"alternatives": [
+			"multifaceted",
+			"intricate",
+			"sophisticated",
+			"elaborate"
+		]
+	},
+	{
+		"headword": "examine",
+		"register": "Reference",
+		"group": "Academic Writing Power Words",
+		"alternatives": [
+			"scrutinize",
+			"investigate",
+			"analyze",
+			"evaluate"
+		]
+	},
+	{
+		"headword": "explain",
+		"register": "Reference",
+		"group": "Academic Writing Power Words",
+		"alternatives": [
+			"interpret",
+			"clarify",
+			"elucidate",
+			"expound"
+		]
+	},
+	{
+		"headword": "result",
+		"register": "Reference",
+		"group": "Academic Writing Power Words",
+		"alternatives": [
+			"outcome",
+			"consequence",
+			"effect",
+			"implication"
+		]
+	},
+	{
+		"headword": "idea",
+		"register": "Reference",
+		"group": "Academic Writing Power Words",
+		"alternatives": [
+			"concept",
+			"proposition",
+			"principle",
+			"theory"
+		]
+	},
+	{
+		"headword": "abundant",
+		"register": "Reference",
+		"group": "Descriptive Traits & Qualities",
+		"alternatives": [
+			"plentiful",
+			"copious",
+			"profuse",
+			"bountiful"
+		]
+	},
+	{
+		"headword": "brief",
+		"register": "Reference",
+		"group": "Descriptive Traits & Qualities",
+		"alternatives": [
+			"succinct",
+			"concise",
+			"terse",
+			"pithy"
+		]
+	},
+	{
+		"headword": "cautious",
+		"register": "Reference",
+		"group": "Descriptive Traits & Qualities",
+		"alternatives": [
+			"prudent",
+			"circumspect",
+			"wary",
+			"vigilant"
+		]
+	},
+	{
+		"headword": "honest",
+		"register": "Reference",
+		"group": "Descriptive Traits & Qualities",
+		"alternatives": [
+			"candid",
+			"forthright",
+			"sincere",
+			"transparent"
+		]
+	},
+	{
+		"headword": "difficult",
+		"register": "Reference",
+		"group": "Descriptive Traits & Qualities",
+		"alternatives": [
+			"arduous",
+			"formidable",
+			"onerous",
+			"laborious"
+		]
+	},
+	{
+		"headword": "friendly",
+		"register": "Reference",
+		"group": "Descriptive Traits & Qualities",
+		"alternatives": [
+			"affable",
+			"amiable",
+			"congenial",
+			"cordial"
+		]
+	},
+	{
+		"headword": "skilled",
+		"register": "Reference",
+		"group": "Descriptive Traits & Qualities",
+		"alternatives": [
+			"adept",
+			"proficient",
+			"accomplished",
+			"dexterous"
+		]
+	},
+	{
+		"headword": "calm",
+		"register": "Reference",
+		"group": "Descriptive Traits & Qualities",
+		"alternatives": [
+			"placid",
+			"tranquil",
+			"composed",
+			"serene"
+		]
+	},
+	{
+		"headword": "energetic",
+		"register": "Reference",
+		"group": "Descriptive Traits & Qualities",
+		"alternatives": [
+			"vigorous",
+			"dynamic",
+			"animated",
+			"vibrant"
+		]
+	},
+	{
+		"headword": "careful",
+		"register": "Reference",
+		"group": "Descriptive Traits & Qualities",
+		"alternatives": [
+			"meticulous",
+			"diligent",
+			"thorough",
+			"scrupulous"
+		]
+	},
+	{
+		"headword": "led",
+		"register": "Reference",
+		"group": "Resume & Accomplishment Verbs",
+		"alternatives": [
+			"spearheaded",
+			"directed",
+			"orchestrated",
+			"coordinated"
+		]
+	},
+	{
+		"headword": "improved",
+		"register": "Reference",
+		"group": "Resume & Accomplishment Verbs",
+		"alternatives": [
+			"optimized",
+			"enhanced",
+			"streamlined",
+			"strengthened"
+		]
+	},
+	{
+		"headword": "created",
+		"register": "Reference",
+		"group": "Resume & Accomplishment Verbs",
+		"alternatives": [
+			"developed",
+			"designed",
+			"engineered",
+			"established"
+		]
+	},
+	{
+		"headword": "managed",
+		"register": "Reference",
+		"group": "Resume & Accomplishment Verbs",
+		"alternatives": [
+			"supervised",
+			"oversaw",
+			"administered",
+			"coordinated"
+		]
+	},
+	{
+		"headword": "increased",
+		"register": "Reference",
+		"group": "Resume & Accomplishment Verbs",
+		"alternatives": [
+			"accelerated",
+			"expanded",
+			"amplified",
+			"boosted"
+		]
+	},
+	{
+		"headword": "solved",
+		"register": "Reference",
+		"group": "Resume & Accomplishment Verbs",
+		"alternatives": [
+			"resolved",
+			"rectified",
+			"mitigated",
+			"addressed"
+		]
+	},
+	{
+		"headword": "collaborated",
+		"register": "Reference",
+		"group": "Resume & Accomplishment Verbs",
+		"alternatives": [
+			"partnered",
+			"coordinated",
+			"aligned with",
+			"cooperated"
+		]
+	},
+	{
+		"headword": "achieved",
+		"register": "Reference",
+		"group": "Resume & Accomplishment Verbs",
+		"alternatives": [
+			"attained",
+			"delivered",
+			"realized",
+			"accomplished"
+		]
+	},
+	{
+		"headword": "important",
+		"register": "Reference",
+		"group": "General Professional Power Words",
+		"alternatives": [
+			"critical",
+			"pivotal",
+			"essential",
+			"indispensable"
+		]
+	},
+	{
+		"headword": "interesting",
+		"register": "Reference",
+		"group": "General Professional Power Words",
+		"alternatives": [
+			"compelling",
+			"intriguing",
+			"thought-provoking",
+			"noteworthy"
+		]
+	},
+	{
+		"headword": "clear",
+		"register": "Reference",
+		"group": "General Professional Power Words",
+		"alternatives": [
+			"explicit",
+			"unambiguous",
+			"coherent",
+			"transparent"
+		]
+	},
+	{
+		"headword": "fast",
+		"register": "Reference",
+		"group": "General Professional Power Words",
+		"alternatives": [
+			"expeditious",
+			"rapid",
+			"prompt",
+			"accelerated"
+		]
+	},
+	{
+		"headword": "difficult",
+		"register": "Reference",
+		"group": "General Professional Power Words",
+		"alternatives": [
+			"challenging",
+			"demanding",
+			"rigorous",
+			"complex"
+		]
+	},
+	{
+		"headword": "possible",
+		"register": "Reference",
+		"group": "General Professional Power Words",
+		"alternatives": [
+			"feasible",
+			"attainable",
+			"practicable",
+			"achievable"
+		]
+	},
+	{
+		"headword": "necessary",
+		"register": "Reference",
+		"group": "General Professional Power Words",
+		"alternatives": [
+			"requisite",
+			"mandatory",
+			"imperative",
+			"vital"
+		]
+	},
+	{
+		"headword": "successful",
+		"register": "Reference",
+		"group": "General Professional Power Words",
+		"alternatives": [
+			"effective",
+			"accomplished",
+			"prosperous",
+			"fruitful"
+		]
+	},
+	{
+		"headword": "respect",
+		"register": "Reference",
+		"group": "Respect, Status & Achievement",
+		"alternatives": [
+			"esteem",
+			"admiration",
+			"reverence",
+			"regard"
+		]
+	},
+	{
+		"headword": "reputation",
+		"register": "Reference",
+		"group": "Respect, Status & Achievement",
+		"alternatives": [
+			"stature",
+			"standing",
+			"prestige",
+			"distinction"
+		]
+	},
+	{
+		"headword": "authority",
+		"register": "Reference",
+		"group": "Respect, Status & Achievement",
+		"alternatives": [
+			"jurisdiction",
+			"command",
+			"influence",
+			"dominion"
+		]
+	},
+	{
+		"headword": "excellence",
+		"register": "Reference",
+		"group": "Respect, Status & Achievement",
+		"alternatives": [
+			"superiority",
+			"distinction",
+			"mastery",
+			"eminence"
+		]
+	},
+	{
+		"headword": "achievement",
+		"register": "Reference",
+		"group": "Respect, Status & Achievement",
+		"alternatives": [
+			"triumph",
+			"accomplishment",
+			"feat",
+			"milestone"
+		]
+	},
+	{
+		"headword": "wisdom",
+		"register": "Reference",
+		"group": "Respect, Status & Achievement",
+		"alternatives": [
+			"sagacity",
+			"discernment",
+			"prudence",
+			"insight"
+		]
+	},
+	{
+		"headword": "leadership",
+		"register": "Reference",
+		"group": "Respect, Status & Achievement",
+		"alternatives": [
+			"stewardship",
+			"guidance",
+			"command",
+			"direction"
+		]
+	},
+	{
+		"headword": "success",
+		"register": "Reference",
+		"group": "Respect, Status & Achievement",
+		"alternatives": [
+			"prosperity",
+			"attainment",
+			"victory",
+			"fulfillment"
+		]
+	}
+]

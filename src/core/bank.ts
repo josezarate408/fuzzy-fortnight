@@ -34,6 +34,10 @@ export function lookupWord(word: string, entries: BankEntry[]): BankLookup {
 const LEADING_MARKS = /^[\s"'“”‘’([{<]+/;
 const TRAILING_MARKS = /[\s"'“”‘’)\]}>.,;:!?]+$/;
 
+export function normalizeLookupSelection(raw: string): string {
+	return raw.replace(LEADING_MARKS, '').replace(TRAILING_MARKS, '');
+}
+
 /**
  * Reduce a raw selection to the single word a synonyms lookup should
  * act on: surrounding whitespace, quotes, brackets, and punctuation are
@@ -42,7 +46,7 @@ const TRAILING_MARKS = /[\s"'“”‘’)\]}>.,;:!?]+$/;
  * be looked up, or reported, as if it were a word.
  */
 export function normalizeLookupWord(raw: string): string | null {
-	const word = raw.replace(LEADING_MARKS, '').replace(TRAILING_MARKS, '');
+	const word = normalizeLookupSelection(raw);
 	if (!word) return null;
 	if (/\s/.test(word)) return null;
 	return word;

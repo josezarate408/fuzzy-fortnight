@@ -264,3 +264,69 @@
 	color: var(--text-success);
 	text-decoration: underline;
 }
+
+.reword-writing-actions {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr));
+}
+
+.reword-writing-action {
+	padding: 6px 8px;
+	height: auto;
+	min-height: 2.25rem;
+	white-space: normal;
+}
+
+.reword-alternate-row[hidden],
+.reword-phrasebank-filters[hidden] {
+	display: none;
+}
+
+.reword-phrasebank-filters {
+	display: grid;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.reword-phrasebank-filters select {
+	width: 100%;
+}
+
+.reword-reference-tools {
+	margin-block: 8px;
+}
+
+.reword-reference-tools > summary,
+.reword-section > summary {
+	cursor: pointer;
+}
+
+.reword-highlight-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+	font-size: var(--font-ui-smaller);
+	margin-block: 6px;
+}
+
+.reword-highlight {
+	color: inherit;
+	background-color: color-mix(in srgb, var(--reword-highlight-color) 28%, transparent);
+	border-radius: 2px;
+}
+
+.reword-highlight-legend .reword-highlight {
+	padding: 1px 5px;
+}
+
+.reword-highlight-grammar {
+	--reword-highlight-color: var(--color-blue, #4383d4);
+}
+
+.reword-highlight-wording {
+	--reword-highlight-color: var(--color-yellow, #d6a626);
+}
+
+.reword-highlight-structure {
+	--reword-highlight-color: var(--color-purple, #9a66db);
+}

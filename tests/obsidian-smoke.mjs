@@ -13,6 +13,8 @@ const manifest = JSON.parse(await readFile(join(pluginPath, 'manifest.json'), 'u
 const templatePath = join(pluginPath, 'custom.json');
 const originalTemplateFile = await readFile(templatePath, 'utf8');
 const templateText = JSON.parse(originalTemplateFile).templates.Reflection[0].text;
+const phrasebankFixture = process.env.REWORD_PHRASEBANK_FIXTURE;
+const phrasebankBytes = phrasebankFixture ? (await readFile(phrasebankFixture)).toString('base64') : null;
 const targets = await fetch(`http://127.0.0.1:${port}/json/list`).then((response) => response.json());
 const page = targets.find((target) => target.url === 'app://obsidian.md/index.html');
 assert(page, 'Obsidian note window');
@@ -85,6 +87,17 @@ try {
 			element.dispatchEvent(new Event('input', { bubbles: true }));
 		};
 
+		const writingActions = [...panel.querySelectorAll('.reword-writing-actions button')].map((element) => element.textContent);
+		check(writingActions.join('|') === 'Academic proofread|Paraphrase', 'Two main writing actions are displayed');
+		const phrasebank = panel.querySelector('details.reword-section');
+		check(phrasebank?.querySelector('summary').textContent === 'Phrasebank', 'Phrasebank is above the writing area');
+		check(phrasebank.compareDocumentPosition(panel.querySelector('.reword-working-box')) & Node.DOCUMENT_POSITION_FOLLOWING, 'Phrasebank precedes input');
+		press('Use selection');
+		press('Academic proofread');
+		check(cards().length === 1 && cards()[0].querySelector('h5').textContent === 'Proofread preview', 'Proofread produces one correction preview');
+		check(clean(cards()[0]).includes('report; however,'), 'Proofread leaves structure unchanged');
+		check(cards()[0].querySelector('mark.reword-highlight-grammar'), 'Proofread highlights grammar in the clean preview');
+
 		press('Use selection');
 		press('Paraphrase');
 		check(cards().length === 3, 'Exactly three cards for a note selection');
@@ -96,6 +109,7 @@ try {
 		check(light === 'We have reviewed the report; however, we still need feedback. Although we faced delays, we submitted the draft.', 'Light correction');
 		check(moderate.includes('report. However,'), 'Moderate restructuring');
 		check(strong.includes('We submitted the draft, although'), 'Substantial restructuring');
+		check(cards()[1].querySelector('mark.reword-highlight-structure'), 'Paraphrase highlights structure separately');
 		check(cards()[0].querySelectorAll('del').length === 2 && cards()[0].querySelectorAll('ins').length === 2, 'Tracked changes mark exact edits');
 		press('Reject', cards()[0]);
 		check(clean(cards()[0]) === original, 'Reject restores original in preview');
@@ -114,6 +128,8 @@ try {
 		check(cards().length === 3, 'A stale target leaves copyable previews visible');
 
 		const templateText = ${JSON.stringify(templateText)};
+		phrasebank.open = true;
+		phrasebank.querySelector('.reword-reference-tools').open = true;
 		const search = await wait(() => panel.querySelector('input[aria-label="Search templates"]'));
 		type(search, 'invented template name');
 		check(panel.textContent.includes('No matching templates.'), 'Search excludes unrelated templates');
@@ -153,6 +169,35 @@ try {
 		swap.dispatchEvent(new Event('change', { bubbles: true }));
 		press('Apply');
 		check(editor.getValue() === 'assist', 'Manual Tap words can still apply a picked alternative');
+		editor.setValue('Build consensus,');
+		editor.setSelection({ line: 0, ch: 0 }, { line: 0, ch: 16 });
+		app.commands.executeCommandById('reword:synonyms-selection');
+		await wait(() => [...panel.querySelectorAll('.reword-synonym-select option')].find((option) => option.value === 'foster agreement'));
+		check(panel.querySelector('.reword-reference-tools').open, 'Synonym command reveals the reference controls');
+		const importFixture = ${JSON.stringify(phrasebankBytes)};
+		if (importFixture) {
+			phrasebank.open = true;
+			const transfer = new DataTransfer();
+			transfer.items.add(new File([Uint8Array.from(atob(importFixture), (character) => character.charCodeAt(0))], 'Reference.docx'));
+			const picker = phrasebank.querySelector('input[type="file"][accept=".docx"]');
+			picker.files = transfer.files;
+			picker.dispatchEvent(new Event('change', { bubbles: true }));
+			await wait(() => /Added \\d+ entries|already imported/.test(phrasebank.querySelector('[role="status"]').textContent));
+			const stored = (await app.plugins.plugins.reword.loadData()).importedPhrasebank;
+			check(stored.length > 20 && stored.some((entry) => entry.topic && entry.pattern), 'Word headings and phrase patterns were saved locally');
+			const entry = stored.find((item) => item.topic && !item.pattern);
+			const search = phrasebank.querySelector('input[aria-label="Search phrasebank"]');
+			const category = phrasebank.querySelector('select[aria-label="Phrasebank category"]');
+			category.value = entry.category;
+			category.dispatchEvent(new Event('change', { bubbles: true }));
+			type(search, entry.text);
+			const match = [...phrasebank.querySelectorAll('.reword-result-card')].find((item) => clean(item) === entry.text);
+			check(match, 'Phrasebank can filter by category and search for exact wording');
+			editor.setValue('');
+			editor.setCursor({ line: 0, ch: 0 });
+			press('Insert phrase', match);
+			check(editor.getValue() === entry.text, 'Phrasebank inserts the original wording');
+		}
 		return 'Obsidian smoke test passed with renderer network disabled';
 	})()`));
 	assert.equal(await readFile(templatePath, 'utf8'), originalTemplateFile);

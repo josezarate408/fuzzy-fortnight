@@ -7,8 +7,8 @@ import {
 	WorkspaceLeaf,
 } from 'obsidian';
 import type RewordPlugin from '../main';
-import { BANK, PARAPHRASES } from '../data';
-import { lookupWord, normalizeLookupWord } from '../core/bank';
+import { BANK, PARAPHRASES, SYNONYM_BANK } from '../data';
+import { lookupWord, normalizeLookupSelection } from '../core/bank';
 import {
 	clearChoices,
 	currentReplacement,
@@ -28,8 +28,10 @@ import type { RevisionLevel, RevisionOption } from '../core/revision';
 import { renderRevisionReview } from './revision-review';
 import type { RevisionReview } from './revision-review';
 import { loadTemplateBrowser } from './templates';
+import { buildPhrasebank } from './phrasebank';
 
 export const VIEW_TYPE = 'reword-panel';
+export type LeadAction = 'paraphrase' | 'proofread' | 'synonyms';
 
 interface CapturedTarget {
 	editor: Editor;
@@ -66,6 +68,9 @@ export class RewordView extends ItemView {
 	private revisionInputEl!: HTMLTextAreaElement;
 	private protectedInputEl!: HTMLTextAreaElement;
 	private strengthEl!: HTMLSelectElement;
+	private alternateRowEl!: HTMLDivElement;
+	private phrasebankEl!: HTMLDetailsElement;
+	private referenceToolsEl!: HTMLDetailsElement;
 	private tap: TapState | null = null;
 	private openDropdown: { result: PassageResult; swapId: number } | null =
 		null;
@@ -98,13 +103,9 @@ export class RewordView extends ItemView {
 		container.empty();
 		container.addClass('reword-panel');
 		this.buildHeader(container);
+		this.phrasebankEl = buildPhrasebank(container, this.plugin, (text) => this.insertReference(text));
+		this.buildReferenceTools();
 		this.buildParaphraseSection(container);
-		this.buildSynonymsSection(container);
-		this.buildImportSection(container);
-		void loadTemplateBrowser(container, this.plugin, (text) => this.insertTemplate(text), (text) => {
-			this.setDraft(text);
-			this.revisionInputEl.focus();
-		});
 		this.registerCaptureListeners();
 		this.renderWorkingBox();
 	}
@@ -136,14 +137,9 @@ export class RewordView extends ItemView {
 		const captureRow = section.createDiv({ cls: 'reword-button-row' });
 		const useSelection = captureRow.createEl('button', {
 			text: 'Use selection',
-			cls: 'reword-dark-button',
+			cls: 'reword-quiet-button',
 		});
 		useSelection.addEventListener('click', () => this.useSelection());
-		const tapWords = captureRow.createEl('button', {
-			text: 'Tap words',
-			cls: 'reword-dark-button',
-		});
-		tapWords.addEventListener('click', () => this.startTapWords());
 
 		const protectedLabel = section.createEl('label', { text: 'Do not change' });
 		this.protectedInputEl = protectedLabel.createEl('textarea', {
@@ -160,15 +156,22 @@ export class RewordView extends ItemView {
 			void this.plugin.savePluginData().catch(() => this.setStatus('Could not save protected phrases.'));
 		});
 
-		const actionRow = section.createDiv({ cls: 'reword-button-row' });
+		const actionRow = section.createDiv({ cls: 'reword-button-row reword-writing-actions' });
+		const proofread = actionRow.createEl('button', {
+			text: 'Academic proofread',
+			cls: 'reword-writing-action',
+		});
+		proofread.addEventListener('click', () => this.runLeadAction('proofread'));
 		const paraphrase = actionRow.createEl('button', {
 			text: 'Paraphrase',
-			cls: 'reword-dark-button',
+			cls: 'reword-writing-action mod-cta',
 		});
 		paraphrase.addEventListener('click', () =>
 			this.runLeadAction('paraphrase'),
 		);
 		const alternateRow = section.createDiv({ cls: 'reword-row reword-alternate-row' });
+		this.alternateRowEl = alternateRow;
+		this.alternateRowEl.hidden = true;
 		const strengthLabel = alternateRow.createEl('label', { text: 'Strength' });
 		this.strengthEl = strengthLabel.createEl('select', { cls: 'dropdown' });
 		for (const level of REVISION_LEVELS) {
@@ -183,6 +186,26 @@ export class RewordView extends ItemView {
 
 		this.paraphraseResultsEl = section.createDiv({
 			cls: 'reword-results',
+		});
+	}
+
+	private buildReferenceTools(): void {
+		const references = this.phrasebankEl.createEl('details', { cls: 'reword-reference-tools' });
+		this.phrasebankEl.querySelector(':scope > summary')?.after(references);
+		this.referenceToolsEl = references;
+		references.createEl('summary', { text: 'More reference tools' });
+		this.buildSynonymsSection(references);
+		const tapWords = references.createEl('button', { text: 'Tap words', cls: 'reword-quiet-button' });
+		tapWords.addEventListener('click', () => {
+			this.phrasebankEl.open = false;
+			this.startTapWords();
+			this.workingBoxEl.scrollIntoView({ block: 'nearest' });
+		});
+		this.buildImportSection(references);
+		void loadTemplateBrowser(references, this.plugin, (text) => this.insertReference(text), (text) => {
+			this.phrasebankEl.open = false;
+			this.setDraft(text);
+			this.revisionInputEl.focus();
 		});
 	}
 
@@ -306,7 +329,7 @@ export class RewordView extends ItemView {
 
 	/** Run a lead action. An editor passed by a command wins; otherwise
 	 * the live editors are re-read at click time, never just the cache. */
-	runLeadAction(kind: 'paraphrase' | 'synonyms', editor?: Editor): void {
+	runLeadAction(kind: LeadAction, editor?: Editor): void {
 		if (editor) {
 			const text = editor.getSelection();
 			if (!text) {
@@ -320,14 +343,17 @@ export class RewordView extends ItemView {
 				text,
 				filePath: this.filePathForEditor(editor),
 			};
-			if (kind === 'paraphrase') this.resetInput();
+			if (kind !== 'synonyms') this.resetInput();
 		} else if (kind === 'synonyms' || (this.draftText === null && !this.revision)) {
 			this.target = resolveTarget(this.scanLiveTarget(), this.target);
 		}
-		if (kind === 'paraphrase') {
-			this.runParaphrase();
+		if (kind !== 'synonyms') {
+			this.runRevision(kind === 'proofread');
 		} else if (this.target) {
+			this.phrasebankEl.open = true;
+			this.referenceToolsEl.open = true;
 			this.runSynonyms();
+			this.synonymResultsEl.scrollIntoView({ block: 'nearest' });
 		} else {
 			this.setStatus('Select some text in your note first, then try again.');
 		}
@@ -349,6 +375,7 @@ export class RewordView extends ItemView {
 		this.revision = null;
 		this.tap = null;
 		this.openDropdown = null;
+		this.alternateRowEl.hidden = true;
 		this.paraphraseResultsEl.empty();
 		this.renderWorkingBox();
 	}
@@ -360,7 +387,7 @@ export class RewordView extends ItemView {
 		this.setStatus('Text loaded. Select Paraphrase to review three options.');
 	}
 
-	private runParaphrase(): void {
+	private runRevision(proofread: boolean): void {
 		const prior = this.revision;
 		if (prior?.applied) {
 			this.setStatus('Use the applied option’s Restore original button, or load new text to start another review.');
@@ -375,7 +402,8 @@ export class RewordView extends ItemView {
 		this.tap = null;
 		this.openDropdown = null;
 		const options = reviseText(text, BANK, this.protectedInputEl.value);
-		this.revision = { original: text, options, target, versions: {}, decisions: {} };
+		this.revision = { original: text, options: proofread ? options.slice(0, 1) : options, target, versions: {}, decisions: {}, proofread };
+		this.alternateRowEl.hidden = proofread;
 		this.renderWorkingBox();
 		this.renderReview();
 		this.setStatus('');
@@ -383,7 +411,7 @@ export class RewordView extends ItemView {
 
 	private anotherVersion(): void {
 		const review = this.revision;
-		if (!review) {
+		if (!review || review.proofread) {
 			this.setStatus('Paraphrase some text first.');
 			return;
 		}
@@ -632,15 +660,15 @@ export class RewordView extends ItemView {
 		return only instanceof MarkdownView ? only : null;
 	}
 
-	private insertTemplate(text: string): void {
+	private insertReference(text: string): void {
 		const note = this.getNoteView();
 		if (!note?.file || note.getMode() !== 'source') {
-			this.setStatus('Open a note in editing mode before inserting a template.');
+			this.setStatus('Open a note in editing mode before inserting text.');
 			return;
 		}
 		note.editor.replaceSelection(text);
 		note.editor.focus();
-		this.setStatus('Template inserted.');
+		this.setStatus('Inserted into note.');
 	}
 
 	private replaceCapturedText(target: CapturedTarget, text: string): CapturedTarget {
@@ -724,26 +752,19 @@ export class RewordView extends ItemView {
 		// The lookup acts on the normalized current selection: a single
 		// word, punctuation stripped. Anything longer gets a plain
 		// message, never a "no entry" report naming the whole string.
-		const word = normalizeLookupWord(target.text);
-		if (word === null) {
-			const wordCount = target.text
-				.trim()
-				.split(/\s+/)
-				.filter(Boolean).length;
+		const word = normalizeLookupSelection(target.text);
+		if (!word) {
 			this.synonymResultsEl.createDiv({
 				cls: 'reword-note',
-				text:
-					wordCount > 1
-						? 'Synonyms works on one word at a time. Select a single word and try again.'
-						: 'Select a word first, then try again.',
+				text: 'Select a word or phrase first, then try again.',
 			});
 			return;
 		}
-		const lookup = lookupWord(word, BANK);
+		const lookup = lookupWord(word, SYNONYM_BANK);
 		if (lookup.kind === 'none') {
 			this.synonymResultsEl.createDiv({
 				cls: 'reword-note',
-				text: `No word bank entry for "${word}" yet.`,
+				text: /\s/.test(word) ? 'Select a single word or a phrase listed in the synonym bank.' : `No word bank entry for "${word}" yet.`,
 			});
 			return;
 		}

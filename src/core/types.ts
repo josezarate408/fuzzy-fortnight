@@ -1,5 +1,7 @@
 // Shared data shapes for Reword. No platform imports live in core modules.
 
+import type { PhrasebankEntry } from './phrasebank';
+
 export interface ParaphraseEntry {
 	id: string;
 	base: string;
@@ -50,6 +52,7 @@ export type PanelPlacement = 'right' | 'bottom';
 
 export interface RewordData {
 	protectedPhrases?: string;
+	importedPhrasebank?: PhrasebankEntry[];
 	placement: PanelPlacement;
 	libraries: Library[];
 	activeLibraryId: string | null;

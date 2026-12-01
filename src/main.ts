@@ -1,6 +1,7 @@
 import { Editor, Plugin, WorkspaceLeaf } from 'obsidian';
 import { RewordSettingTab } from './settings';
 import { RewordView, VIEW_TYPE } from './ui/view';
+import type { LeadAction } from './ui/view';
 import { DEFAULT_DATA } from './core/types';
 import type { PanelPlacement, RewordData } from './core/types';
 
@@ -42,6 +43,13 @@ export default class RewordPlugin extends Plugin {
 				void this.runFromCommand('synonyms', editor);
 			},
 		});
+		this.addCommand({
+			id: 'proofread-selection',
+			name: 'Academic proofread selection',
+			editorCallback: (editor) => {
+				void this.runFromCommand('proofread', editor);
+			},
+		});
 
 		this.addSettingTab(new RewordSettingTab(this.app, this));
 	}
@@ -52,6 +60,7 @@ export default class RewordPlugin extends Plugin {
 		const stored = (await this.loadData()) as Partial<RewordData> | null;
 		this.data = {
 			...stored,
+			importedPhrasebank: Array.isArray(stored?.importedPhrasebank) ? stored.importedPhrasebank : undefined,
 			protectedPhrases: typeof stored?.protectedPhrases === 'string' ? stored.protectedPhrases : '',
 			placement: stored?.placement ?? DEFAULT_DATA.placement,
 			libraries: stored?.libraries ?? [],
@@ -93,7 +102,7 @@ export default class RewordPlugin extends Plugin {
 	}
 
 	private async runFromCommand(
-		kind: 'paraphrase' | 'synonyms',
+		kind: LeadAction,
 		editor: Editor,
 	): Promise<void> {
 		const view = await this.activateView();

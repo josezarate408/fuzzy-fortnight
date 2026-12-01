@@ -40,6 +40,13 @@ export function docxXmlToText(xml: string): string {
 		.trim();
 }
 
+export async function readDocxXml(buffer: ArrayBuffer): Promise<string> {
+	const entries = await readZipEntries(buffer);
+	const documentXml = entries.get('word/document.xml');
+	if (!documentXml) throw new Error('That .docx file has no readable document body.');
+	return new TextDecoder('utf-8').decode(documentXml);
+}
+
 export async function extractText(
 	fileName: string,
 	buffer: ArrayBuffer,
@@ -49,12 +56,7 @@ export async function extractText(
 		return new TextDecoder('utf-8').decode(buffer).trim();
 	}
 	if (ext === 'docx') {
-		const entries = await readZipEntries(buffer);
-		const documentXml = entries.get('word/document.xml');
-		if (!documentXml) {
-			throw new Error('That .docx file has no readable document body.');
-		}
-		return docxXmlToText(new TextDecoder('utf-8').decode(documentXml));
+		return docxXmlToText(await readDocxXml(buffer));
 	}
 	throw new Error(`.${ext || '?'} files are not supported.`);
 }
