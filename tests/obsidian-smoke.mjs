@@ -176,6 +176,11 @@ try {
 		check(panel.textContent.includes('Check the pronoun reference.'), 'The editor flags ambiguous references for review');
 		check(clean(cards()[2]).endsWith('It was brief.'), 'The editor preserves the ambiguous text');
 
+		type(input, 'I would strengthen my relevance to my research section by focusing on classroom participation.');
+		press('Paraphrase');
+		check(clean(cards()[1]).includes('the section on relevance to my research'), 'Paraphrase clarifies an awkward section description');
+		check(clean(cards()[2]) === 'To strengthen the section on relevance to my research, I would focus on classroom participation.', 'Paraphrase offers a purpose-first rewrite and preserves would');
+
 		const importFixture = ${JSON.stringify(phrasebankBytes)};
 		if (importFixture) {
 			phrasebank.open = true;

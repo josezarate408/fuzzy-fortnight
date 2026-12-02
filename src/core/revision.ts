@@ -3,6 +3,7 @@ import { analyzeRevision, findAmbiguousReferences } from './revision-analysis';
 import { preservesProtectedSpans, selectRevisionEdits } from './revision-safety';
 import { correctAcademicGrammar } from './academic-grammar';
 import { contextualWording } from './revision-wording';
+import { purposeOpeningEdits, sectionNameEdits } from './section-clarity';
 import type { TextSpan } from './revision-protection';
 import type { BankEntry } from './types';
 
@@ -17,6 +18,7 @@ export interface RevisionEdit extends TextSpan {
 	replacement: string;
 	kind: ChangeKind;
 	confidence: Confidence;
+	rule?: 'section-name' | 'purpose-opening';
 }
 
 export interface RevisionOption {
@@ -80,7 +82,7 @@ export function reviseText(
 	let lockCursor = 0;
 
 	function add(rank: number, start: number, original: string, replacement: string,
-		kind: ChangeKind, confidence: Confidence = 'Medium'): boolean {
+		kind: ChangeKind, confidence: Confidence = 'Medium', rule?: RevisionEdit['rule']): boolean {
 		const end = start + original.length;
 		if (original === replacement || text.slice(start, end) !== original) return false;
 		for (let i = lockCursor; i < locked.length; i++) {
@@ -88,7 +90,7 @@ export function reviseText(
 			if (span.start >= end) break;
 			if (span.end > start) return false;
 		}
-		byLevel(rank).push({ start, end, original, replacement, kind, confidence });
+		byLevel(rank).push({ start, end, original, replacement, kind, confidence, rule });
 		return true;
 	}
 
@@ -128,8 +130,8 @@ export function reviseText(
 		while (locked[lockCursor] && locked[lockCursor]!.end <= offset) lockCursor++;
 
 		const edit = (rank: number, at: number, original: string, replacement: string,
-			kind: ChangeKind, confidence?: Confidence) =>
-			add(rank, offset + at, original, replacement, kind, confidence);
+			kind: ChangeKind, confidence?: Confidence, rule?: RevisionEdit['rule']) =>
+			add(rank, offset + at, original, replacement, kind, confidence, rule);
 
 		for (const match of visible.matchAll(agreement)) {
 			if (!isSentenceStart(visible, match.index)) continue;
@@ -211,6 +213,13 @@ export function reviseText(
 		for (const match of visible.matchAll(/(?:^|[.!?] +)(The (?:questionnaire|survey|protocol|report|draft|manuscript|appendix)) was (?:prepared|revised|finalized|approved)\. +(This)(?= was (?:then )?(?:distributed|circulated|emailed)\b)/g)) {
 			const pronoun = match[2]!;
 			edit(1, match.index + match[0].length - pronoun.length, pronoun, match[1]!, 'Reference clarification');
+		}
+
+		for (const change of sectionNameEdits(visible)) {
+			edit(1, change.start, change.original, change.replacement, 'Clarity', 'Medium', 'section-name');
+		}
+		for (const change of purposeOpeningEdits(visible)) {
+			edit(2, change.start, change.original, change.replacement, 'Sentence restructuring', 'Medium', 'purpose-opening');
 		}
 
 		for (const match of visible.matchAll(reflectiveContrast)) {

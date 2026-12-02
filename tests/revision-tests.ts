@@ -151,6 +151,17 @@ export function runRevisionTests(
 	check('final validation blocks edits that attach text to a locked span',
 		!preservesProtectedSpans('used DOI', 'usedDOI', [gap], [{ start: 5, end: 8 }]));
 
+	const awkwardSection = 'I would strengthen my relevance to my research section by focusing on classroom participation and the effect size.';
+	eq('clarifies an awkward section description and offers an optional purpose-first rewrite', outputs(awkwardSection), [
+		awkwardSection,
+		'I would strengthen the section on relevance to my research by focusing on classroom participation and the effect size.',
+		'To strengthen the section on relevance to my research, I would focus on classroom participation and the effect size.',
+	]);
+	unchanged('an explicitly quoted section title keeps its wording', 'I would improve my “Relevance to My Research” section by focusing on methods.');
+	eq('purpose opening keeps a coauthor’s conditional and scope', options('We would revise the methods section by focusing on sampling.')[2]?.text, 'To revise the methods section, we would focus on sampling.');
+	eq('purpose opening rejects a change in commitment', revisionScore({ ...candidate(
+		'I would revise the methods section by focusing on', 'To revise the methods section, I will focus on', 'Sentence restructuring'), rule: 'purpose-opening' }), null);
+
 	const originalFetch = global.fetch;
 	try {
 		global.fetch = () => { throw new Error('Network is unavailable'); };

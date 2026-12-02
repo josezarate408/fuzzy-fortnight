@@ -1,4 +1,5 @@
 import { tokenizeRevision } from './revision-analysis';
+import { purposeOpening } from './section-clarity';
 import type { RevisionEdit } from './revision';
 import { QUALIFICATION_PATTERN } from './revision-protection';
 import type { TextSpan } from './revision-protection';
@@ -46,6 +47,7 @@ function assess(edit: RevisionEdit): CandidateQuality | null {
 	if (!sameMatches(original, replacement, /\p{N}+(?:[.,]\p{N}+)*%?/gu)
 		|| !sameMatches(original, replacement, WRITTEN_NUMBER)
 		|| !sameMatches(original, replacement, QUALIFICATION_PATTERN)
+		|| !sameMatches(original, replacement, /\bwould\b/gi)
 		|| !sameMatches(original, replacement, FORMATTING)
 		|| !sameMatches(original, replacement, /[!?]/g)) return null;
 
@@ -53,7 +55,11 @@ function assess(edit: RevisionEdit): CandidateQuality | null {
 	const similarity = retention(contentWords(original, structural), contentWords(replacement, structural));
 	// Structural rules may move existing words and change approved connectors
 	// or agent case. They cannot supply or discard other content words.
-	if (structural && similarity < 1) return null;
+	if (edit.rule === 'purpose-opening') {
+		if (kind !== 'Sentence restructuring' || purposeOpening(original) !== replacement) return null;
+	} else if (structural && similarity < 1) {
+		return null;
+	}
 	if (kind === 'Punctuation' && similarity < 1) return null;
 
 	const grammar = edit.confidence === 'High' ? 3 : 0;
@@ -84,9 +90,16 @@ export function selectRevisionEdits(base: readonly RevisionEdit[], candidates: r
 			else upper = middle;
 		}
 		const previous = result[lower - 1];
-		const next = result[lower];
-		if ((previous && previous.end > edit.start) || (next && next.start < edit.end)) continue;
-		result.splice(lower, 0, edit);
+		if (previous && previous.end > edit.start) continue;
+		let through = lower;
+		while (result[through] && result[through]!.start < edit.end) through++;
+		if (through > lower) {
+			const enclosed = result.slice(lower, through);
+			// A purpose opening can carry forward the exact section-name edit.
+			if (edit.rule !== 'purpose-opening' || enclosed.some((inner) =>
+				inner.rule !== 'section-name' || inner.end > edit.end || !edit.replacement.includes(inner.replacement))) continue;
+		}
+		result.splice(lower, through - lower, edit);
 	}
 	return result;
 }
